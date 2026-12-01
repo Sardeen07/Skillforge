@@ -23,9 +23,11 @@ _CONTEXTS = {}
 def _fingerprint(index, root, mode):
     """Identity of a loaded library: the index content plus each rule file's size and mtime.
     A changed file therefore rebuilds the in-process cache instead of serving stale text."""
-    h = hashlib.sha256(json.dumps(index, sort_keys=True, default=str).encode('utf-8'))
+    # Only the requested mode's modules: the other modes' files are never loaded for it.
+    modules = [m for m in index.get('modules', []) if mode is None or m.get('mode') == mode]
+    h = hashlib.sha256(json.dumps([index.get('modes'), modules], sort_keys=True, default=str).encode('utf-8'))
     h.update(f'{Path(root).resolve()}|{mode}'.encode('utf-8'))
-    for m in index.get('modules', []):
+    for m in modules:
         for rel in [m.get('path', ''), *m.get('references', [])]:
             try:
                 st = (Path(root) / rel).stat()
@@ -47,6 +49,8 @@ def library(index, root, mode, with_context=False):
         _CONTEXTS.clear()
         _CONTEXTS[key] = (rules, Context(index, rules, root) if rules else None)
     rules, context = _CONTEXTS[key]
+    if context is not None:
+        context.min_score = cfg.get('min_score')
     return (cfg, rules, context) if with_context else (cfg, rules)
 
 
@@ -79,7 +83,8 @@ def build_brief(index, root, mode, subtasks, stack=(), budget=None, emitted=(), 
     if delivery not in ('rules', 'modules'):
         raise ValueError('unknown delivery mode')
     root = Path(root)
-    index = copy.deepcopy(index)
+    # A private copy of this mode's part of the index (other modes are never read here).
+    index = dict(index, modules=copy.deepcopy([m for m in index['modules'] if m.get('mode') == mode]))
     cfg, rules, context = library(index, root, mode, with_context=True)
     by_id = {r['id']: r for r in rules}
     budget = cfg['budget_tokens'] if budget is None else budget

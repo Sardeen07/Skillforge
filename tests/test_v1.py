@@ -9,7 +9,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(ROOT / 'forge'))
 import retrieval  # noqa: E402
 from delivery import build_brief, catalog_text, library  # noqa: E402
-from retrieval import Taxonomy, compact, detect_stack, parse_pack, terms  # noqa: E402
+from retrieval import Taxonomy, compact, detect_stack, load_rules, parse_pack, terms  # noqa: E402
 
 INDEX = json.loads((LIB / 'index.json').read_text(encoding='utf-8'))
 
@@ -250,7 +250,7 @@ class NativeArm(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = ab.native_plugin(Path(d))
             skills = sorted(root.glob('skills/*/SKILL.md'))
-            self.assertEqual(len(skills), len([m for m in INDEX['modules'] if m['kind'] == 'module']))
+            self.assertEqual(len(skills), len([m for m in INDEX['modules'] if m['kind'] == 'module' and m['mode'] == 'coding']))
             for p in skills:
                 front = re.match(r'\A---\s*\n(.*?)\n---', p.read_text(encoding='utf-8'), re.S)
                 self.assertTrue(front and re.search(r'^name:', front[1], re.M) and re.search(r'^description:', front[1], re.M), p)
@@ -293,7 +293,7 @@ class IsolatedAuth(unittest.TestCase):
 
 class BenchmarkIntegrity(unittest.TestCase):
     def setUp(self):
-        _, rules = library(INDEX, LIB, 'coding')
+        rules = load_rules(INDEX, LIB)  # every mode: modes.jsonl labels the non-coding modes
         self.ids = {r['id'] for r in rules}
         self.modules = {r['module'] for r in rules}
 

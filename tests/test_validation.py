@@ -15,7 +15,9 @@ class LibraryValidation(unittest.TestCase):
     def test_checked_in_library_has_valid_provenance_and_relations(self):
         index = json.loads((ROOT / 'plugin/library/index.json').read_text(encoding='utf-8'))
         count, refs, errors, warnings = validate(
-            index, ROOT / 'plugin/library', ROOT / 'forge/curation/coding.json',
+            index, ROOT / 'plugin/library', [p for p in sorted((ROOT / 'forge/curation').glob('*.json'))
+                                             if 'mode' in json.loads(p.read_text(encoding='utf-8'))
+                                             and not p.name.startswith('candidates')],
             ROOT / 'forge/curation/reference-domains.json')
         self.assertGreaterEqual(count, 500)
         self.assertGreaterEqual(len(refs), 400)

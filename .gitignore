@@ -10,3 +10,4 @@ dist/
 data/*.jsonl
 data/*-runs/
 .claude/
+data/*.log

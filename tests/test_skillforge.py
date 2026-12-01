@@ -118,6 +118,46 @@ class ImportPipeline(unittest.TestCase):
         self.assertEqual(exported["modules"][1]["source"]["commit"], self.commit)
 
 
+    def test_single_file_source_becomes_module_md(self):
+        # A DESIGN.md collection has no SKILL.md: the file itself becomes the module.
+        src = Path(self.curation.read_text() and json.loads(self.curation.read_text())["modules"][0]["source"]["repo"])
+        (src / "design-md" / "acme").mkdir(parents=True)
+        (src / "design-md" / "acme" / "DESIGN.md").write_text("# Acme\n\n## Colors\nUse #111 on #fff.\n")
+        git = lambda *a: subprocess.run(["git", "-C", str(src), *a], check=True, capture_output=True, text=True)
+        git("add", "."); git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "design")
+        commit = git("rev-parse", "HEAD").stdout.strip()
+        cur = json.loads(self.curation.read_text())
+        cur["modules"] = [{"name": "design-acme", "source": {"repo": str(src), "commit": commit, "file": True,
+                                                             "path": "design-md/acme/DESIGN.md", "license": "MIT"},
+                           "applies": ["acme", "design"], "status": "provisional"}]
+        self.curation.write_text(json.dumps(cur))
+        con = sf.connect(sf.DB)
+        sf.migrate(con)
+        sf.import_curation(con, self.curation)
+        dest = sf.LIBRARY / "modules" / "design-acme"
+        self.assertIn("## Colors", (dest / "MODULE.md").read_text())
+        source = json.loads((dest / "SOURCE.json").read_text())
+        self.assertEqual((source["commit"], source["path"], source["reviewed"]), (commit, "design-md/acme/DESIGN.md", False))
+        self.assertTrue((dest / "LICENSE").exists())
+
+
+    def test_repository_root_skill_does_not_copy_git_metadata(self):
+        src = Path(json.loads(self.curation.read_text())["modules"][0]["source"]["repo"])
+        (src / "SKILL.md").write_text("---\nname: rooted\ndescription: d\n---\nRoot skill.\n")
+        git = lambda *a: subprocess.run(["git", "-C", str(src), *a], check=True, capture_output=True, text=True)
+        git("add", "."); git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "root")
+        cur = json.loads(self.curation.read_text())
+        cur["modules"][0].update(name="rooted", source=dict(cur["modules"][0]["source"], path=".",
+                                                         commit=git("rev-parse", "HEAD").stdout.strip()))
+        self.curation.write_text(json.dumps(cur))
+        con = sf.connect(sf.DB)
+        sf.migrate(con)
+        sf.import_curation(con, self.curation)
+        dest = sf.LIBRARY / "modules" / "rooted"
+        self.assertTrue((dest / "MODULE.md").exists())
+        self.assertEqual([p for p in dest.rglob("*") if ".git" in p.parts], [])
+
+
 class Portability(unittest.TestCase):
     """These all passed on Linux and failed on Windows, so they are pinned here."""
 

@@ -32,14 +32,20 @@ def validate(index, root, curation, domains_path, verify_links=False):
     modules = {m['name']: m for m in index.get('modules', [])}
     if len(modules) != len(index.get('modules', [])):
         errors.append('duplicate module name in index')
-    curated = json.loads(Path(curation).read_text(encoding='utf-8'))
-    specs = {m['name']: m for m in curated.get('modules', [])}
+    # One curation file per mode (coding.json, founder.json, ...); candidate files are not modes.
+    files = [curation] if isinstance(curation, (str, Path)) else list(curation)
+    specs = {}
+    for path in files:
+        for m in json.loads(Path(path).read_text(encoding='utf-8')).get('modules', []):
+            if m['name'] in specs:
+                errors.append(f"module {m['name']!r} is curated in more than one mode file")
+            specs[m['name']] = m
     exported_names = {m['name'] for m in index.get('modules', []) if m.get('kind') == 'module'}
     eligible_names = {n for n, s in specs.items() if s.get('status') in ('provisional', 'preferred')}
     if exported_names != eligible_names:
         errors.append(f'curation/export eligibility mismatch: {len(exported_names ^ eligible_names)} names')
 
-    all_rules = load_rules(index, root, 'coding')
+    all_rules = load_rules(index, root)  # every mode
     ids = [r['id'] for r in all_rules]
     for rule_id, count in Counter(ids).items():
         if count > 1:
@@ -144,7 +150,9 @@ def main():
     args = parser.parse_args()
     index_path = ROOT / 'plugin/library/index.json'
     index = json.loads(index_path.read_text(encoding='utf-8'))
-    count, refs, errors, warnings = validate(index, ROOT / 'plugin/library', ROOT / 'forge/curation/coding.json',
+    modes = sorted(p for p in (ROOT / 'forge/curation').glob('*.json')
+                   if 'mode' in json.loads(p.read_text(encoding='utf-8')) and not p.name.startswith('candidates'))
+    count, refs, errors, warnings = validate(index, ROOT / 'plugin/library', modes,
                                              ROOT / 'forge/curation/reference-domains.json', args.verify_links)
     print(f'Rules: {count}; modules: {len(index["modules"])}; unique references: {len(refs)}')
     for item in warnings:

@@ -118,6 +118,12 @@ def handle(payload):
         return
     from delivery import build_brief, catalog_text
     index = json.loads((LIB / "index.json").read_text(encoding="utf-8"))
+    # Library mode (coding by default; workflow, founder, design and community are opt-in).
+    lib_mode = os.environ.get("SKILLFORGE_MODE", "coding").strip() or "coding"
+    if lib_mode not in index["modes"]:
+        write_log({"source": "hook", "hook": mode, "error": f"unknown SKILLFORGE_MODE {lib_mode!r}",
+                   "available": sorted(index["modes"])})
+        return
     state = load(path) if path else {"delivered": [], "active_rules": [], "context": "intact"}
     emitted = set(state["delivered"])
     budget = hook_budget()
@@ -126,7 +132,7 @@ def handle(payload):
     if mode == "catalog":
         # Two-level when the full catalog would not fit: module lines, plus the full
         # rule lists of the modules on the detected stack while they fit.
-        text = catalog_text(index, LIB, "coding", fetch_command(), budget=budget, stack=stack)
+        text = catalog_text(index, LIB, lib_mode, fetch_command(), budget=budget, stack=stack)
         key = "catalog:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
         if key in emitted or len(text) > budget * 4:
             write_log({"source": "hook", "hook": mode, "result": "catalog skipped",
@@ -145,9 +151,11 @@ def handle(payload):
             write_log({"source": "hook", "hook": mode, "error": "SKILLFORGE_RULES is empty"})
             return
         action = "fixed"
-    elif follow_up and state["context"] != "intact" and state["active_rules"]:
+    elif follow_up and state["context"] != "intact" and state["active_rules"] and all(
+            r.split("/", 1)[0] in {m["name"] for m in index["modules"] if m["mode"] == lib_mode}
+            for r in state["active_rules"]):
         rule_ids, action = state["active_rules"], f"restored after {state['context']}"
-    brief, keys, log = build_brief(index, LIB, "coding", [prompt], stack, budget, emitted,
+    brief, keys, log = build_brief(index, LIB, lib_mode, [prompt], stack, budget, emitted,
                                    os.environ.get("SKILLFORGE_DELIVERY", "rules"), split=True,
                                    abstain_empty=True, rule_ids=rule_ids)
     matched = [u["id"] for u in log["units"][1:] if u["result"] in ("delivered", "session hit")]

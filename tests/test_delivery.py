@@ -155,7 +155,7 @@ class Catalog(unittest.TestCase):
         text = catalog_text(self.index, self.root, 'coding', 'python compose.py')
         self.assertLess(len(text), 9600, 'the catalog is delivered by a hook; above 10,000 chars it is cut')
         self.assertIn('List one module\'s rules', text)
-        for r in load_rules(self.index, self.root):
+        for r in load_rules(self.index, self.root, 'coding'):
             module = r['module']
             detail = catalog_text(self.index, self.root, 'coding', 'python compose.py', module=module)
             self.assertIn(r['id'].split('/', 1)[1], detail)

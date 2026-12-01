@@ -108,6 +108,9 @@ def copy_module(src_dir, dest_dir, exclude):
         rel = f.relative_to(src_dir)
         if f.is_dir() or any(fnmatch.fnmatch(rel.name, pat) for pat in exclude):
             continue
+        if ".git" in rel.parts or f.is_symlink():
+            # A skill at a repository root would otherwise drag in the checkout's .git folder.
+            continue
         # Renamed so Claude Code never registers library modules as separate skills.
         target = dest_dir / ("MODULE.md" if str(rel) == "SKILL.md" else rel)
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -149,12 +152,12 @@ def upsert_module(con, spec, kind, mode, path, text, skill_version_id=None):
     return module_id
 
 
-def record_source(con, src, local_path):
+def record_source(con, src, local_path, main_file="SKILL.md"):
     con.execute("""INSERT INTO skills (repo, path, name, license, stars, first_seen) VALUES (?,?,?,?,NULL,?)
                    ON CONFLICT(repo, path) DO UPDATE SET license=excluded.license""",
                 (src["repo"], src["path"], Path(src["path"]).name, src.get("license"), now()))
     skill_id = con.execute("SELECT id FROM skills WHERE repo=? AND path=?", (src["repo"], src["path"])).fetchone()[0]
-    text = (local_path / "SKILL.md").read_text(encoding="utf-8")
+    text = (local_path / main_file).read_text(encoding="utf-8")
     digest = hashlib.sha256(text.encode()).hexdigest()
     row = con.execute("SELECT id FROM skill_versions WHERE skill_id=? AND commit_sha=?",
                       (skill_id, src["commit"])).fetchone()
@@ -180,15 +183,30 @@ def import_curation(con, curation_path):
             import_authored(con, spec, mode)
             continue
         checkout = fetch_source(src["repo"], src["commit"])
-        src_dir = checkout / src["path"]
-        if not (src_dir / "SKILL.md").exists():
-            sys.exit(f"{spec['name']}: no SKILL.md at {src['repo']}/{src['path']}")
-        sv_id = record_source(con, src, src_dir)
         dest = LIBRARY / "modules" / spec["name"]
-        main = copy_module(src_dir, dest, spec.get("exclude", []))
+        if src.get("file"):
+            # A single markdown document (e.g. a DESIGN.md) with no SKILL.md: it becomes MODULE.md.
+            src_file = checkout / src["path"]
+            if not src_file.is_file() or src_file.is_symlink():
+                sys.exit(f"{spec['name']}: no file at {src['repo']}/{src['path']}")
+            sv_id = record_source(con, src, src_file.parent, src_file.name)
+            if dest.exists():
+                shutil.rmtree(dest)
+            dest.mkdir(parents=True)
+            main = dest / "MODULE.md"
+            shutil.copy2(src_file, main)
+            note = f"Original text; {src_file.name} renamed to MODULE.md"
+        else:
+            src_dir = checkout / src["path"]
+            if not (src_dir / "SKILL.md").exists():
+                sys.exit(f"{spec['name']}: no SKILL.md at {src['repo']}/{src['path']}")
+            sv_id = record_source(con, src, src_dir)
+            main = copy_module(src_dir, dest, spec.get("exclude", []))
+            note = "Original text; SKILL.md renamed to MODULE.md"
         (dest / "SOURCE.json").write_text(json.dumps(
             {"repo": src["repo"], "commit": src["commit"], "path": src["path"], "license": src.get("license"),
-             "modified": False, "note": "Original text; SKILL.md renamed to MODULE.md"}, indent=2) + "\n")
+             "modified": False, "reviewed": bool(spec.get("reviewed")),
+             "note": note}, indent=2) + "\n")
         repo_license = checkout / "LICENSE"
         if repo_license.exists() and not any(dest.glob("LICENSE*")):
             shutil.copy2(repo_license, dest / "LICENSE")
@@ -291,6 +309,11 @@ def export(con):
             "est_tokens": m["est_tokens"], "path": m["path"], "references": refs, "source": source, **rels})
     modes = {r["mode"]: {"core": r["core_module"], "budget_tokens": r["budget_tokens"]}
              for r in con.execute("SELECT * FROM mode_configs")}
+    # Per-mode retrieval settings live in the curation files (no schema change needed).
+    for cur_path in sorted((ROOT / "forge" / "curation").glob("*.json")):
+        cur = json.loads(cur_path.read_text(encoding="utf-8"))
+        if cur.get("mode") in modes and cur.get("min_score") is not None and not cur_path.name.startswith("candidates"):
+            modes[cur["mode"]]["min_score"] = cur["min_score"]
     # No timestamp: the same library exports byte-identical JSON (reproducible builds).
     digest = hashlib.sha256(json.dumps([modes, modules], sort_keys=True).encode("utf-8")).hexdigest()
     index = {"library_digest": digest[:16], "token_estimate": "characters / 4 (estimate, not a measured token count)",

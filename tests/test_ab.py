@@ -29,7 +29,8 @@ class BenchmarkIntegrity(unittest.TestCase):
 
     def test_native_gets_exactly_eligible_modules(self):
         idx = json.loads((ROOT / 'plugin/library/index.json').read_text(encoding='utf-8'))
-        want = {m['name'] for m in idx['modules'] if m['kind'] == 'module' and m['status'] in ('preferred', 'provisional')}
+        want = {m['name'] for m in idx['modules'] if m['kind'] == 'module' and m['mode'] == 'coding'
+                and m['status'] in ('preferred', 'provisional')}
         with tempfile.TemporaryDirectory() as tmp:
             plugin = ab.native_plugin(Path(tmp))
             self.assertEqual({p.parent.name for p in plugin.glob('skills/*/SKILL.md')}, want)

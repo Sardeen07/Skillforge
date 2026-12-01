@@ -176,14 +176,15 @@ def digest_tree(root):
     return h.hexdigest()
 
 
-def native_plugin(support):
+def native_plugin(support, mode='coding'):
     root = support / 'native-plugin'
     (root / '.claude-plugin').mkdir(parents=True)
     (root / '.claude-plugin/plugin.json').write_text(json.dumps(
         {'name': 'native-skills', 'version': '0.1.0', 'description': 'Eligible library modules as skills.'}), encoding='utf-8')
     index = json.loads((ROOT / 'plugin/library/index.json').read_text(encoding='utf-8'))
     for m in index['modules']:
-        if m['kind'] != 'module' or m['status'] not in ('provisional', 'preferred'):
+        # One mode only: the arms compare the coding library delivered two ways.
+        if m['kind'] != 'module' or m['status'] not in ('provisional', 'preferred') or m['mode'] != mode:
             continue
         source = ROOT / 'plugin/library' / m['path']
         out = root / 'skills' / m['name']

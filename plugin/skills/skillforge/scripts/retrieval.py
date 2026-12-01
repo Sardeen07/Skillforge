@@ -15,6 +15,7 @@ technologies'; a weaker mention (`hints`) or the project's detected stack only n
 Priors never select a rule on their own: every delivered rule must clear MIN_SCORE on
 word evidence alone.
 """
+import hashlib
 import json
 import math
 import os
@@ -239,7 +240,7 @@ def _rule(module, rule_id, path, title, tags, text, body, **extra):
 
 def load_rules(index, root, mode=None):
     """Every deliverable rule in the library, in a stable order."""
-    rules = []
+    rules, seen_bodies = [], set()
     for module in eligible(index, mode):
         found, inline = [], {}
         pack = module['path'] if module['path'].endswith('RULES.md') else None
@@ -270,23 +271,50 @@ def load_rules(index, root, mode=None):
             # A procedural guide with no rule files: its sections become the rules.
             docs = [module['path']] + sorted(r for r in module['references'] if r.endswith('.md')
                                              and not Path(r).name.startswith(('_', 'README', 'CHANGELOG', 'LICENSE')))
+            stems = Counter(Path(d).stem for d in docs[1:])
             for path in docs:
                 text = read_safe(root, path)
                 title = re.search(r'(?m)^# (.+)$', text)
-                doc_title = title[1].strip() if title else Path(path).stem
+                doc_title = title[1].strip()[:80] if title else Path(path).stem
                 # IDs: module/section for the main guide, module/doc#section for supporting docs.
-                prefix = '' if path == module['path'] else f'{Path(path).stem}#'
+                # Two supporting docs with one file name (sub-skills' SKILL.md) use their folder path.
+                stem = Path(path).stem
+                if stems[stem] > 1:
+                    stem = slug(str(Path(path).relative_to(Path(module['path']).parent).with_suffix('')))
+                prefix = '' if path == module['path'] else f'{stem}#'
                 seen = Counter()
                 for headings, section in split_sections(text):
                     name = slug(headings[0]) if headings else 'overview'
                     seen[name] += 1
                     anchor = name if seen[name] == 1 else f'{name}-{seen[name]}'
                     found.append(_rule(module, f"{module['name']}/{prefix}{anchor}", f'{path}#{anchor}',
-                                       f"{doc_title}: {'; '.join(headings) or 'Overview'}",
+                                       section_title(doc_title, headings),
                                        ' '.join(module.get('applies', [])), section, section, delivery=section))
         attach_relations(module, found, inline)
+        if not module.get('rules') and not inline:
+            # Upstream collections repeat sections word for word across skills (a "create" and an
+            # "update" skill sharing a template). The first copy in index order is kept.
+            kept = []
+            for r in found:
+                key = hashlib.sha256(' '.join(re.findall(r'[a-z0-9]+', r['body'].lower())).encode()).digest()
+                if key not in seen_bodies:
+                    seen_bodies.add(key)
+                    kept.append(r)
+            found = kept
+        else:
+            seen_bodies.update(hashlib.sha256(' '.join(re.findall(r'[a-z0-9]+', r['body'].lower())).encode())
+                               .digest() for r in found)
         rules.extend(found)
     return rules
+
+
+def section_title(doc_title, headings, limit=180):
+    """'Doc: heading; heading' for a section; merged sections can carry many headings, so
+    past the limit the title names the first and counts the rest."""
+    title = f"{doc_title}: {'; '.join(headings) or 'Overview'}"
+    if len(title) > limit and headings:
+        title = f"{doc_title}: {headings[0][:limit - len(doc_title) - 20]} (+{len(headings) - 1} more)"
+    return title[:limit]
 
 
 def attach_relations(module, found, inline=None):
@@ -510,13 +538,17 @@ def rank(index_data, idx, parts, stack=(), context=None):
     if context is None:
         context = Context(index_data, idx.rules, idx=idx)
     tax, idx = context.taxonomy, context.idx
+    # A mode may set its own evidence bar (smaller modes score lower); the environment wins.
+    env = os.environ.get('SKILLFORGE_MIN_SCORE')
+    base = float(env) if env else (getattr(context, 'min_score', None) or MIN_SCORE)
     whole = ' '.join(parts)
     named_direct, hinted = tax.named(whole)
     named = tax.closure(named_direct)
     stack_terms = tax.closure({tax.canon(s) for s in stack}) if stack else set()
     ranked = []
     for part in parts:
-        def score(text, floor=MIN_SCORE, tech_credit=False):
+        def score(text, floor=None, tech_credit=False):
+            floor = base if floor is None else floor
             # The threshold applies to the evidence itself; priors only reorder and demote.
             out = []
             wanted_here = idx.expand(set(terms(text)))
@@ -561,7 +593,7 @@ def rank(index_data, idx, parts, stack=(), context=None):
             for tech in sorted(own_named):
                 top = next((x for x in scored if tech in context.own[x[2]['id']]), None)
                 if top is None:
-                    top = next((x for x in score(part, MIN_SCORE * COVERAGE_FLOOR, tech_credit=True)
+                    top = next((x for x in score(part, base * COVERAGE_FLOOR, tech_credit=True)
                                 if tech in context.own[x[2]['id']]), None)
                 if top and all(top[2] is not f[2] for f in firsts):
                     firsts.append(top)
@@ -569,7 +601,7 @@ def rank(index_data, idx, parts, stack=(), context=None):
         pieces = clauses(part)
         if len(pieces) >= 2:
             for piece in pieces:
-                top = next(iter(score(piece, MIN_SCORE * CLAUSE_FLOOR)), None)
+                top = next(iter(score(piece, base * CLAUSE_FLOOR)), None)
                 if top and all(top[2] is not f[2] for f in firsts):
                     firsts.append(top)
         firsts.sort(key=lambda x: (-x[0], x[2]['id']))
