@@ -19,6 +19,12 @@ install Python from python.org or use `py -3`.
 **Errors.** The hook never fails a prompt; errors go to the log (`SKILLFORGE_LOG`, default
 `~/.skillforge/compose.log`) as lines with an `error` field.
 
+**I want founder, design or workflow guidance, not coding rules.** Set
+`SKILLFORGE_MODE` to `workflow`, `founder`, `design` or `community` (one mode per session),
+or run `compose.py --mode <mode>`. An unknown mode is logged as an error and nothing is
+injected. `design` and `community` hold ~4,000 rules each, so the hook takes ~1.6 s per
+prompt in those modes.
+
 **The wrong technology's rules appear.** Set `SKILLFORGE_STACK=postgres,react` (canonical
 names from `plugin/library/technologies.json`) to override manifest detection, or name the
 technology in the prompt.

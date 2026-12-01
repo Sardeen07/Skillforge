@@ -48,6 +48,24 @@ New rules stay `evidence: untested`. Only a controlled comparison (see
    LICENSE; `export` leaves candidates out of retrieval.
 4. A person reads every rule, then promotes it to `provisional` and runs the checks above.
 
+## Import a whole collection into an opt-in mode
+
+For large community collections (the `workflow`, `founder`, `design` and `community` modes):
+
+1. List repositories in a seeds file and scan them:
+   `python3 forge/scan.py scan --backend git --seeds <seeds.txt> --out <scan.jsonl>`.
+   Keep the scan record in `forge/curation/scans/`.
+2. Map each repository to a mode in `MODE_OF_REPO` in `forge/curate_scan.py` (and any
+   DESIGN.md-style collection in `DESIGN_COLLECTIONS`), then run
+   `python3 forge/curate_scan.py <scan.jsonl>`. It keeps `accept` verdicts only, drops copies
+   and tool-specific skills, and writes `forge/curation/<mode>.json` with unique names.
+3. `sf.py import forge/curation/<mode>.json` for each mode, `sf.py export`, then
+   `npm run validate:library` and the `modes.jsonl` retrieval check.
+
+These modules are exported as `provisional` with `"reviewed": false` so they can be retrieved
+in their own mode; coding stays curated by hand. A single-file source (a `DESIGN.md` with no
+`SKILL.md`) uses `"file": true` in its `source`, and that file becomes `MODULE.md`.
+
 ## Add a technology
 
 Add it to `plugin/library/technologies.json`. Put words that unambiguously name it in

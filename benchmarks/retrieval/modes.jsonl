@@ -1,0 +1,66 @@
+{"mode": "workflow", "task": "write a handoff note so another agent can resume this session", "expect": ["handoff"], "rules": [["handoff/*"]]}
+{"mode": "workflow", "task": "write an implementation plan with small steps before touching the code", "expect": ["make-plan", "writing-plans"], "rules": [["make-plan/*", "writing-plans/*"]]}
+{"mode": "workflow", "task": "I got review comments on my pull request, how should I respond to them", "expect": ["receiving-code-review"], "rules": [["receiving-code-review/*"]]}
+{"mode": "workflow", "task": "ask for a code review before merging my branch", "expect": ["requesting-code-review"], "rules": [["requesting-code-review/*"]]}
+{"mode": "workflow", "task": "set up a git worktree to work on a feature in isolation", "expect": ["using-git-worktrees"], "rules": [["using-git-worktrees/*"]]}
+{"mode": "workflow", "task": "the branch is done, tests pass, decide whether to merge or open a pr", "expect": ["finishing-a-development-branch"], "rules": [["finishing-a-development-branch/*"]]}
+{"mode": "workflow", "task": "split these independent failures across parallel subagents", "expect": ["dispatching-parallel-agents"], "rules": [["dispatching-parallel-agents/*"]]}
+{"mode": "workflow", "task": "keep a napkin runbook of mistakes and corrections across sessions", "expect": ["napkin"], "rules": [["napkin/*"]]}
+{"mode": "workflow", "task": "get oriented in an unfamiliar codebase before making changes", "expect": ["learn-codebase"], "rules": [["learn-codebase/*"]]}
+{"mode": "workflow", "task": "make the smallest change that solves the task, no extra abstractions", "expect": ["ponytail"], "rules": [["ponytail/*"]]}
+{"mode": "workflow", "task": "audit this repo for over-engineering and dead abstractions", "expect": ["ponytail-audit", "ponytail-debt"], "rules": [["ponytail-audit/*", "ponytail-debt/*"]]}
+{"mode": "workflow", "task": "harden the dockerfile: non-root user, pinned base image", "expect": ["dockerfile"], "rules": [["dockerfile/*"]]}
+{"mode": "workflow", "task": "what time is it in Tokyo", "expect": []}
+{"mode": "workflow", "task": "tell me a joke", "expect": []}
+{"mode": "workflow", "task": "thanks, that's all", "expect": []}
+{"mode": "workflow", "task": "translate hello into Spanish", "expect": []}
+{"mode": "workflow", "task": "what's the weather tomorrow", "expect": []}
+{"mode": "founder", "task": "how should I price my SaaS product and choose tiers", "expect": ["pricing", "pricing-strategist", "pricing-strategy"], "rules": [["pricing/*", "pricing-strategist/*", "pricing-strategy/*"]]}
+{"mode": "founder", "task": "prepare for a seed fundraise and build an investor list", "expect": ["fundraise-prep", "fundraising-email", "investor-research"], "rules": [["fundraise-prep/*", "fundraising-email/*", "investor-research/*"]]}
+{"mode": "founder", "task": "write a pitch deck for investors", "expect": ["pitch-deck", "shawnpang-pitch-deck"], "rules": [["pitch-deck/*", "shawnpang-pitch-deck/*"]]}
+{"mode": "founder", "task": "validate my startup idea before writing code", "expect": ["validate-idea"], "rules": [["validate-idea/*"]]}
+{"mode": "founder", "task": "find my first ten customers", "expect": ["first-customers"], "rules": [["first-customers/*"]]}
+{"mode": "founder", "task": "write a cold outreach email sequence to prospects", "expect": ["cold-outreach", "email-sequence", "outreach-specialist"], "rules": [["cold-outreach/*", "email-sequence/*", "outreach-specialist/*"]]}
+{"mode": "founder", "task": "analyze why customers churn and improve retention", "expect": ["churn-analysis", "retention"], "rules": [["churn-analysis/*", "retention/*"]]}
+{"mode": "founder", "task": "plan a product hunt launch", "expect": ["founder-launch", "launch-strategy", "product-hunt-launch-plan"], "rules": [["founder-launch/*", "launch-strategy/*", "product-hunt-launch-plan/*"]]}
+{"mode": "founder", "task": "scope an mvp and cut features", "expect": ["mvp-scope", "mvp-scoping"], "rules": [["mvp-scope/*", "mvp-scoping/*"]]}
+{"mode": "founder", "task": "draft a privacy policy and terms of service for my app", "expect": ["legal", "privacy-policy", "terms-of-service"], "rules": [["legal/*", "privacy-policy/*", "terms-of-service/*"]]}
+{"mode": "founder", "task": "run customer discovery interviews", "expect": ["interview-kit", "user-interviews", "user-research-synthesis"], "rules": [["interview-kit/*", "user-interviews/*", "user-research-synthesis/*"]]}
+{"mode": "founder", "task": "write a monthly board update for investors", "expect": ["board-update", "founder-board"], "rules": [["board-update/*", "founder-board/*"]]}
+{"mode": "founder", "task": "what time is it in Tokyo", "expect": []}
+{"mode": "founder", "task": "tell me a joke", "expect": []}
+{"mode": "founder", "task": "thanks, that's all", "expect": []}
+{"mode": "founder", "task": "translate hello into Spanish", "expect": []}
+{"mode": "founder", "task": "what's the weather tomorrow", "expect": []}
+{"mode": "design", "task": "make my app look like Spotify: dark theme colors and typography", "expect": ["design-spotify", "meliwat-design-spotify"], "rules": [["design-spotify/*", "meliwat-design-spotify/*"]]}
+{"mode": "design", "task": "style the landing page like Stripe", "expect": ["design-stripe"], "rules": [["design-stripe/*"]]}
+{"mode": "design", "task": "give the dashboard a glassmorphism look", "expect": ["glassmorphism"], "rules": [["glassmorphism/*"]]}
+{"mode": "design", "task": "neobrutalism style buttons and cards", "expect": ["brutalism", "neobrutalism"], "rules": [["brutalism/*", "neobrutalism/*"]]}
+{"mode": "design", "task": "design a retro pixel arcade interface", "expect": ["pacman", "retro", "sega", "tetris"], "rules": [["pacman/*", "retro/*", "sega/*", "tetris/*"]]}
+{"mode": "design", "task": "clean minimal interface with lots of whitespace", "expect": ["clean", "minimal", "spacious"], "rules": [["clean/*", "minimal/*", "spacious/*"]]}
+{"mode": "design", "task": "Airbnb style listing cards and typography", "expect": ["design-airbnb", "meliwat-design-airbnb"], "rules": [["design-airbnb/*", "meliwat-design-airbnb/*"]]}
+{"mode": "design", "task": "Linear app style dark ui", "expect": ["design-linear", "design-linear-app"], "rules": [["design-linear/*", "design-linear-app/*"]]}
+{"mode": "design", "task": "neumorphism soft shadow controls", "expect": ["neumorphism"], "rules": [["neumorphism/*"]]}
+{"mode": "design", "task": "an editorial magazine layout with serif headings", "expect": ["editorial"], "rules": [["editorial/*"]]}
+{"mode": "design", "task": "what time is it in Tokyo", "expect": []}
+{"mode": "design", "task": "tell me a joke", "expect": []}
+{"mode": "design", "task": "thanks, that's all", "expect": []}
+{"mode": "design", "task": "translate hello into Spanish", "expect": []}
+{"mode": "design", "task": "what's the weather tomorrow", "expect": []}
+{"mode": "community", "task": "write a multi-stage dockerfile for a service", "expect": ["multi-stage-dockerfile"], "rules": [["multi-stage-dockerfile/*"]]}
+{"mode": "community", "task": "write conventional commit messages", "expect": ["conventional-commit", "git-commit"], "rules": [["conventional-commit/*", "git-commit/*"]]}
+{"mode": "community", "task": "review this postgresql query for performance", "expect": ["postgresql-code-review", "postgresql-optimization", "sql-optimization"], "rules": [["postgresql-code-review/*", "postgresql-optimization/*", "sql-optimization/*"]]}
+{"mode": "community", "task": "create a github actions workflow and harden it", "expect": ["github-actions-efficiency", "github-actions-hardening"], "rules": [["github-actions-efficiency/*", "github-actions-hardening/*"]]}
+{"mode": "community", "task": "migrate an oracle database to postgres", "expect": ["creating-oracle-to-postgres-master-migration-plan", "creating-oracle-to-postgres-migration-bug-report", "creating-oracle-to-postgres-migration-integration-tests", "migrating-oracle-to-postgres-data-access-code", "migrating-oracle-to-postgres-stored-procedures", "planning-oracle-to-postgres-migration-integration-testing", "reviewing-oracle-to-postgres-migration", "scaffolding-oracle-to-postgres-migration-test-project"], "rules": [["creating-oracle-to-postgres-master-migration-plan/*", "creating-oracle-to-postgres-migration-bug-report/*", "creating-oracle-to-postgres-migration-integration-tests/*", "migrating-oracle-to-postgres-data-access-code/*", "migrating-oracle-to-postgres-stored-procedures/*", "planning-oracle-to-postgres-migration-integration-testing/*", "reviewing-oracle-to-postgres-migration/*", "scaffolding-oracle-to-postgres-migration-test-project/*"]]}
+{"mode": "community", "task": "write pytest tests and raise coverage", "expect": ["pytest-coverage"], "rules": [["pytest-coverage/*"]]}
+{"mode": "community", "task": "set up dependabot for npm and github actions", "expect": ["dependabot"], "rules": [["dependabot/*"]]}
+{"mode": "community", "task": "write supabase row level security policies", "expect": ["supabase-rls-policies"], "rules": [["supabase-rls-policies/*"]]}
+{"mode": "community", "task": "write an incident postmortem", "expect": ["incident-postmortem"], "rules": [["incident-postmortem/*"]]}
+{"mode": "community", "task": "tune qdrant search latency", "expect": ["qdrant-clients-sdk", "qdrant-deployment-options", "qdrant-horizontal-scaling", "qdrant-indexing-performance-optimization", "qdrant-memory-usage-optimization", "qdrant-minimize-latency", "qdrant-model-migration", "qdrant-monitoring", "qdrant-performance-optimization", "qdrant-scaling", "qdrant-search-quality", "qdrant-version-upgrade"], "rules": [["qdrant-clients-sdk/*", "qdrant-deployment-options/*", "qdrant-horizontal-scaling/*", "qdrant-indexing-performance-optimization/*", "qdrant-memory-usage-optimization/*", "qdrant-minimize-latency/*", "qdrant-model-migration/*", "qdrant-monitoring/*", "qdrant-performance-optimization/*", "qdrant-scaling/*", "qdrant-search-quality/*", "qdrant-version-upgrade/*"]]}
+{"mode": "community", "task": "spring boot security configuration", "expect": ["java-springboot", "spring-security"], "rules": [["java-springboot/*", "spring-security/*"]]}
+{"mode": "community", "task": "create an architectural decision record", "expect": ["create-architectural-decision-record"], "rules": [["create-architectural-decision-record/*"]]}
+{"mode": "community", "task": "what time is it in Tokyo", "expect": []}
+{"mode": "community", "task": "tell me a joke", "expect": []}
+{"mode": "community", "task": "thanks, that's all", "expect": []}
+{"mode": "community", "task": "translate hello into Spanish", "expect": []}
+{"mode": "community", "task": "what's the weather tomorrow", "expect": []}

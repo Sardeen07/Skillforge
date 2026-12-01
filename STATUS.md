@@ -1,6 +1,6 @@
 # Status
 
-Last updated 2026-11-18. Detailed results: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Release
+Last updated 2026-11-30. Detailed results: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Release
 record: [docs/RELEASE_REPORT.md](docs/RELEASE_REPORT.md). Earlier handoffs: [docs/history/](docs/history/).
 
 ## Where things stand
@@ -8,7 +8,7 @@ record: [docs/RELEASE_REPORT.md](docs/RELEASE_REPORT.md). Earlier handoffs: [doc
 **The hypothesis** (a small, well-chosen set of curated rules gives better code per dollar
 than native skill loading) **is still untested with a model.** What exists now:
 
-- A 757-rule library in 66 modules plus the coding core: 581 authored rules in 60 packs
+- A 757-rule coding library in 66 modules plus the coding core: 581 authored rules in 60 packs
   (each citing the official reference it was checked against, drafted with Claude and
   **pending human review**) and 176 rules from five pinned, MIT-licensed upstream modules.
   Every rule is `evidence: untested`. The validator passes (0 errors, 2 reviewed notices).
@@ -57,6 +57,16 @@ longer discriminates on this model. Details: docs/BENCHMARKS.md §4.
 On the 3 tasks unguided Opus 5.5 fails (5 attempts each): sf-hook solved 11/15, native
 skills 5/15, no guidance 0/15; mean cost $0.115 / $0.145 / $0.097 per session. Favorable,
 self-selected conditions; see docs/BENCHMARKS.md §6 before quoting it.
+
+## Library expansion (2026-11-30)
+
+Four opt-in modes added next to `coding`: `workflow` (ponytail, napkin, superpowers and
+claude-mem workflow skills), `founder` (5 founder skill collections), `design` (style skills
+plus 282 DESIGN.md files of known products) and `community` (github/awesome-copilot). 963
+modules, 10,528 rules in total. The 9,771 new rules are **unreviewed imports** that passed
+the scanner. Coding retrieval and the held-out set are unchanged; the new modes reach 91.3%
+recall@4 on a 66-prompt development set. Select one with `SKILLFORGE_MODE` or
+`compose.py --mode`. Details: docs/BENCHMARKS.md §7.
 
 ## Next feedback loop
 

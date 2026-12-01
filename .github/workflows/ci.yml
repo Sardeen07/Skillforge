@@ -36,6 +36,8 @@ jobs:
       - run: npm run retrieval -- --cases benchmarks/retrieval/mixed.jsonl --budget 2400 --min 0.75
       - run: npm run retrieval -- --cases benchmarks/retrieval/negatives.jsonl --budget 2400 --min 0.85
       - run: npm run retrieval -- --cases benchmarks/retrieval/ambiguous.jsonl --budget 2400 --min 0.95
+      # Workflow, founder, design and community modes (66-case dev set, 2026-11-30).
+      - run: npm run retrieval -- --cases benchmarks/retrieval/modes.jsonl --budget 2400 --min 0.80
       - run: npm run graders
       - run: npm run cost
       - run: npm run compose:demo

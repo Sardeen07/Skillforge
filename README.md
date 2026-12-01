@@ -248,7 +248,7 @@ Injecting text only puts it in context. It does not prove Claude used it.
 
 ## The library
 
-757 rules in 66 modules plus the coding core. Every rule records where it came from, its license and its evidence status.
+The coding library has 757 rules in 66 modules plus the coding core. Four opt-in modes add 9,771 more (see [Other modes](#other-modes-opt-in-unreviewed-imports)). Every rule records where it came from, its license and its evidence status.
 
 | Source | Modules | Rules | Notes |
 |---|---:|---:|---|
@@ -278,6 +278,19 @@ Imported modules keep their original text. Their license and attribution are rec
 To add rules, see [docs/CONTRIBUTING_LIBRARY.md](docs/CONTRIBUTING_LIBRARY.md).
 </details>
 
+### Other modes (opt-in, unreviewed imports)
+
+Added 2026-11-30 from 15 permissively licensed community repositories. Each mode has its own short core and is searched separately, so none of it can enter a coding brief. Use `compose.py --mode <mode> "<task>"`, or set `SKILLFORGE_MODE=<mode>` for the hook. These modules passed the automated scan (license, no scripts, no risk patterns, no duplicate of the library), but **no person has read them** (`"reviewed": false` in each `SOURCE.json`).
+
+| Mode | Modules | Rules | Sources |
+|---|---:|---:|---|
+| `workflow` | 29 | 156 | ponytail, napkin, ponytail-sec, superpowers workflow skills, claude-mem workflow skills, claude-memory-engine |
+| `founder` | 104 | 849 | founder-skill, founder-skills, claude-skills-founder, startup-founder-skills, solo-founder-skills |
+| `design` | 349 | 4,082 | awesome-design-skills (67 style skills), awesome-design-md (82 web DESIGN.md), awesome-ios-design-md (200 iOS DESIGN.md) |
+| `community` | 410 | 4,684 | github/awesome-copilot |
+
+Pinned commits and licenses: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). On a 66-prompt development set (written after reading the module names), the new modes reach 91.3% recall@4 with 76.7% precision and add nothing on 17 of 20 unrelated prompts. `community` is the weakest at that (2 of 5). With the hook, `design` and `community` take about 1.6 s per prompt (coding: about 0.2 s).
+
 ## Configuration
 
 <details>
@@ -287,6 +300,7 @@ To add rules, see [docs/CONTRIBUTING_LIBRARY.md](docs/CONTRIBUTING_LIBRARY.md).
 | Variable | Values | Default |
 |---|---|---|
 | `SKILLFORGE_HOOK` | `off`, `brief`, `catalog`, `fixed` | `off` |
+| `SKILLFORGE_MODE` | `coding`, `workflow`, `founder`, `design`, `community` | `coding` |
 | `SKILLFORGE_HOOK_BUDGET` | Estimated tokens per brief (characters ÷ 4), 200 to 50,000. Invalid values fall back to the default. | `2400` |
 | `SKILLFORGE_STACK` | Comma-separated technologies. Overrides detection from manifests. | detected |
 | `SKILLFORGE_LOG` | Where selection logs go. Session state is kept in a `sessions/` folder beside it. | `~/.skillforge/compose.log` |
@@ -366,7 +380,7 @@ The pipeline goes from a curation database to a versioned export to a small runt
 2. It exports `plugin/library/index.json`, including the relations between rules.
 3. The plugin reads only that export.
 
-Each rule's metadata is declared by hand in `forge/curation/coding.json`: the technologies it applies to, the steps it `requires`, what it `conflicts` with, its provenance and its evidence status. To add or change a module, edit that file, then run `import` and `export` again. See [docs/DATABASE.md](docs/DATABASE.md).
+Each rule's metadata is declared by hand in `forge/curation/coding.json`: the technologies it applies to, the steps it `requires`, what it `conflicts` with, its provenance and its evidence status. To add or change a module, edit `forge/curation/<mode>.json`, then run `import` and `export` again. The four opt-in modes are generated from a scanner run by `forge/curate_scan.py`. See [docs/DATABASE.md](docs/DATABASE.md).
 </details>
 
 <details>

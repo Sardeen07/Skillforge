@@ -281,3 +281,35 @@ to test whether delivery can matter at all. It says nothing about the 40 tasks t
 solves (where guidance only added cost), about other models, or about real projects. Three
 tasks and 5 attempts each is a small sample: the sf-hook vs native difference is not
 significant at 0.05.
+
+## 7. Library v4 (2026-11-30): four opt-in modes, 10,528 rules
+
+963 modules in five modes: `coding` (757 rules, unchanged) plus `workflow` (156), `founder`
+(849), `design` (4,082) and `community` (4,684), imported from 15 permissively licensed
+repositories at pinned commits ([THIRD_PARTY.md](THIRD_PARTY.md)). The new modules are
+unreviewed: they passed the scanner (license, no scripts, no risk patterns, not a copy of
+the library) and were not read by a person.
+
+**Coding is unaffected.** Modes are loaded and ranked separately. Every coding set and the
+held-out set score exactly as before (dev 84.1% / 68.4%, tasks 64.6% / 26.5%, negatives
+49/55, ambiguous 30/30, held-out 90.6% / 74.4% / 9 of 10 abstained), and per-prompt runtime
+stays ~3.4 ms after two fixes (the delivery cache fingerprinted and deep-copied every mode's
+modules on each call, which first raised it to 25 ms).
+
+**New modes** (`benchmarks/retrieval/modes.jsonl`: 46 prompts with module labels plus 5
+unrelated prompts per mode, written after reading module names; a development set). BM25
+scores are lower in smaller modes, so coding's evidence bar (12) made `workflow` miss 5 of
+12 prompts; each mode may now set `min_score` in its curation file, chosen on this set:
+
+| Mode | min_score | recall@4 | abstained (unrelated) |
+|---|---:|---:|---:|
+| workflow | 8 | 91.7% (12) | 5/5 |
+| founder | 8 | 91.7% (12) | 5/5 |
+| design | 8 | 80.0% (10) | 5/5 |
+| community | 12 (default) | 100% (12) | 2/5 |
+| all | | 91.3%, precision 76.7% | 17/20 |
+
+`community` matches unrelated prompts by single strong words ("Tokyo" → .NET time zones,
+"translate" → MkDocs translations). Hook latency per prompt: coding ~0.2 s, `design` and
+`community` ~1.6 s (cold load of ~4,000 rules per process). CI floor: mean case score ≥ 0.80
+on `modes.jsonl` (measured 89.4%). No model run uses these modes yet.
