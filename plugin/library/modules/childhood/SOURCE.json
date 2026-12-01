@@ -1,0 +1,9 @@
+{
+  "repo": "thedotmack/claude-mem",
+  "commit": "170de9d6b1d6df27d0cd6affccb950ef4c100dbb",
+  "path": "plugin/skills/childhood",
+  "license": "Apache-2.0",
+  "modified": false,
+  "reviewed": false,
+  "note": "Original text; SKILL.md renamed to MODULE.md"
+}

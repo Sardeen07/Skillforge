@@ -1,0 +1,16 @@
+DietrichGebert/ponytail
+blader/napkin
+Jakeschincariol/founder-skill
+thedotmack/claude-mem
+VoltAgent/awesome-design-md
+ilindaniel/ponytail-lite
+andypitcher/ponytail-sec
+ognjengt/founder-skills
+emotixco/claude-skills-founder
+shawnpang/startup-founder-skills
+whawkinsiv/solo-founder-skills
+bergside/awesome-design-skills
+Meliwat/awesome-ios-design-md
+obra/superpowers
+github/awesome-copilot
+HelloRuru/claude-memory-engine

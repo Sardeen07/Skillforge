@@ -1,0 +1,9 @@
+{
+  "repo": "emotixco/claude-skills-founder",
+  "commit": "ea6864c05c2f4a3666b9d6c14c550b20f35a04c9",
+  "path": "skills/persona-gen",
+  "license": "MIT",
+  "modified": false,
+  "reviewed": false,
+  "note": "Original text; SKILL.md renamed to MODULE.md"
+}
