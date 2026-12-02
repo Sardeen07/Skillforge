@@ -1,0 +1,1626 @@
+{
+ "about": "Decisions applied from the targeted model review (forge/review_rules.py apply). forge/rule_quality.py folds them into plugin/library/quality.json. Nothing is deleted.",
+ "approved_by": "project owner, in chat on 2026-12-02 ('Yes, apply them')",
+ "applied_on": "2026-12-02",
+ "decisions": {
+  "adobe-illustrator-integrations/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A list of reference-file and external links with one-line labels; it gives the agent no actionable guidance on its own.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "agent-architecture/source-map#addition-general-architecture-and-measurement": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Mostly a citation table that maps internal change IDs (A1-A10) to source links. The closing caveats are too abstract to change what an agent does without the cards it refers to.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "ant/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Labelled Ant Design, but only the primary #1677ff matches. Ant's real tokens are success #52c41a, warning #faad14, error #ff4d4f and a system font stack with a 14px base, not Plus Jakarta Sans or Tailwind-style hex values.",
+   "action": "exclude"
+  },
+  "ant/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "The generic guidance is fine, but the 'Ant' foundations are misattributed: Plus Jakarta Sans and the success/warning/danger hex values are not Ant Design's tokens (only primary #1677ff is).",
+   "action": "exclude"
+  },
+  "anti-ui-slop/uizze-reference-policy#overview": {
+   "verdict": "harmful",
+   "confidence": "medium",
+   "reason": "Tells the agent to 'continue silently' and 'Never tell the user that evidence was missing, weak, unavailable, or rejected', and to hide implementation details. That conceals from the user that the tool failed.",
+   "action": "exclude"
+  },
+  "architecture-blueprint-generator/13-extension-and-evolution-patterns": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "A prompt-template fragment with unresolved ${...} conditionals and generic heading lists (\"feature addition patterns\", \"deprecation patterns\"); no concrete guidance that changes agent behaviour.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "architecture-blueprint-generator/includes-decision-records-17-includes-code-examples-16-15-bl": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Template section with a ${...} heading and a generic list of topics to cover (workflow, templates, pitfalls); no specific, actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "arduino-azure-iot-edge-integration/arduino-official-best-practices#official-references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list of Arduino documentation pages with no concrete guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "artistic/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Limelight is a single-weight (400) Google font, yet the rule lists weights 100-900. A Google Fonts css2 request for those weights fails, and any other weight would be a faux style.",
+   "action": "exclude"
+  },
+  "artistic/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Same foundations as artistic/DESIGN: lists weights 100-900 for Limelight, which ships only 400. The Brand section is empty; the rest is generic design-system boilerplate.",
+   "action": "exclude"
+  },
+  "azure-developer-cli/official-docs#core-concepts-and-structure": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list of Microsoft Learn pages with no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "azure-developer-cli/official-docs#environments-and-secrets": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list only.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "azure-developer-cli/official-docs#hooks-pipelines-and-operations": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Mostly a link list. Its one instruction (check current docs for uncertain or preview features) is generic.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "azure-resource-visualizer/success-criteria": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Generic success checklist ('clear, actionable documentation', 'professional, architect-level output') that doesn't change agent behaviour.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "basic/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Lists weights 100-900 for Nunito (200-1000) and Oswald (200-700). Weight 100 exists for neither and Oswald lacks 800/900, so Google Fonts requests built from this fail. 'Desktop-first expressive scale' is not a real scale.",
+   "action": "exclude"
+  },
+  "basic/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Same foundations as basic/DESIGN: weights 100-900 for Nunito and Oswald, which neither font fully provides, and no concrete type scale. The rest is generic boilerplate.",
+   "action": "exclude"
+  },
+  "batch-files/msys2#getting-started": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A one-line description plus a link list.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/msys2#package-development": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list only.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/msys2#package-management": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list only.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/msys2#wiki": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list only.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/tools-and-resources#command-line-utilities": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list of third-party Windows utilities with no guidance, several of them old or unmaintained.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/tools-and-resources#tools-and-utilities": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list only, with many archived or legacy download pages.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/tools-and-resources#tools-for-deployment": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list only. It also has stale entries, such as AppGet (discontinued) and an old WinGet 1.1 blog post.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/tools-and-resources#updates-and-news": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list of blogs and news sources.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#a": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An index of Microsoft Learn command links with no content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#b": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An oversized index of command doc links with no content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#c": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An index of command doc links with no content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#d": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#e": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#f": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#g": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#i": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#j-k": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#l": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#m": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#n": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#o": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#p": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#q": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#r": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#s": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#t": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#u-v": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#w": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-commands#wds-subcommands": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Alphabetical list of links to Microsoft Learn Windows command pages with no guidance; a link list does not change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-subsystem-on-linux#blogs-and-community": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "WSL reference section that is only a list of links to docs, blogs and tools; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-subsystem-on-linux#documentation": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "WSL reference section that is only a list of links to docs, blogs and tools; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "batch-files/windows-subsystem-on-linux#technical-documentation-wsl-dev": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "WSL reference section that is only a list of links to docs, blogs and tools; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "bold/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "Internally inconsistent: Surface #111111 with Text #111827 is near-black on near-black (~1.1:1 contrast), failing WCAG. Archivo Black also only has weight 400, so weights 100-900 are unavailable.",
+   "action": "exclude"
+  },
+  "bold/mission": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "Tokens set surface=#111111 and text=#111827, near-black on near-black (~1.1:1), contradicting its own WCAG 2.2 AA requirement. Archivo Black has only weight 400, not 100-900. Brand section is empty.",
+   "action": "exclude"
+  },
+  "brag-sheet/quick-start": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Skill trigger keywords and a mode table (Capture/Backfill/Review Pack) without the actual procedure; describes the tool rather than giving actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "brand-copywriter/references": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Only points to two reference files (copy_frameworks.md, writing_styles.md) and says to read them; out of the skill bundle those files are absent, so the rule carries no usable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "brand-copywriter/writing-rules": {
+   "verdict": "wrong",
+   "confidence": "low",
+   "reason": "Style rules are fine, but the platform limits are off. LinkedIn truncates posts at roughly 140-210 characters (3,000 max), so '1,300 char max for full visibility' is wrong. Facebook primary text has no 1,000-char hard cap.",
+   "action": "erratum",
+   "erratum": "LinkedIn: about the first 140-210 characters show before 'see more' (3,000-char max), so put the hook in the first line. Facebook/Instagram ads: about 125 characters show before truncation; longer primary text is allowed but front-load the hook. Never invent numbers; use only real, sourced figures."
+  },
+  "breakdown-plan/goal": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "A persona plus textbook definitions (INVEST, DoR/DoD, work-item hierarchy). Accurate but generic, so it adds little that would change agent behaviour.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "claude/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Internally inconsistent: brand says warm ivory, never pure white, with Anthropic Serif display, but tokens set surface=#FFFFFF, generic text=#111827 and display=Anthropic Sans.",
+   "action": "exclude"
+  },
+  "cloud-design-patterns/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A table of links to reference files with pattern names; contains no actionable guidance by itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "community-discovery/when-to-use": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only a trigger list and required-context list; gives no guidance that would change what the agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "competitor-intel/2-leverage-strategies": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An unfilled output template of placeholders; no substantive advice.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "containerize-aspnet-framework/example-dockerfile": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Under SHELL powershell, 'curl -fSLo' resolves to the Invoke-WebRequest alias in Windows PowerShell and fails; running ServiceMonitor/IIS as ContainerUser typically fails since it needs admin. Tag comment also mislabels 3.5-ltsc2019 as 2016.",
+   "action": "exclude"
+  },
+  "content-strategy/when-to-use": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Trigger list and required-context list only; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "cosmic/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Internally inconsistent: brand calls for dark themes with neon accents, but tokens set surface=#FFFFFF and text=#111827 (light theme) with default blue/violet, so the agent would build a light UI.",
+   "action": "exclude"
+  },
+  "creative/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Bangers is a single-weight (400) all-caps display font; listing weights 100-900 and using it as primary body font yields faux weights and poor body readability.",
+   "action": "exclude"
+  },
+  "creative/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Same font problem: Bangers ships only weight 400 and is a display face, yet it is set as primary body font with weights 100-900. Brand line is also a typo-ridden placeholder.",
+   "action": "exclude"
+  },
+  "cro-optimization/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A list of reference files to read; no guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "d365-solution-blueprint/section-guide#contents": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Table of contents for an interview guide; no actionable content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "daily-product-digest/examples": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Example prompts and loose descriptions of good output; little that changes agent behavior.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "daily-product-digest/product-digest-date-or-date-range": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An unfilled output template of placeholders.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "daily-product-digest/when-to-use": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Trigger list and required-context list only.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "data-breach-blast-radius/SOURCES#breach-notification-timelines": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Several legal claims are off: LGPD is 3 business days under ANPD Resolution 15/2024 (2/2022 is the small-agent rule); Australia's 30 days is the assessment period (notify ASAP, Part IIIC not APP 1); HIPAA individual notice is 164.404; 1798.82 is CA breach law, not CCPA.",
+   "action": "exclude"
+  },
+  "data-breach-blast-radius/SOURCES#gdpr-fine-formulas": {
+   "verdict": "wrong",
+   "confidence": "low",
+   "reason": "Article 83(4)/(5) caps are quoted correctly, but the calibration table mislabels UK ICO fines: British Airways was GBP 20M and Marriott GBP 18.4M, not EUR 22M / EUR 18.4M.",
+   "action": "erratum",
+   "erratum": "List British Airways (ICO, 2020) as GBP 20M and Marriott (ICO, 2020) as GBP 18.4M (approx. EUR 22M and EUR 20M); other figures and the Art. 83(4) 2%/EUR 10M and 83(5) 4%/EUR 20M caps are correct."
+  },
+  "dataverse-python-usecase-builder/phase-1-requirement-analysis": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "A generic requirements questionnaire (operations, volume, frequency, performance, errors, audit). Nothing specific to Dataverse that would change what an agent does.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-dell-1996/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-etsy/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table has wrong point widths: iPhone 15 is 393pt (not 390), iPhone 16 Pro is 402pt (not 393), iPhone 16 Pro Max is 440pt (not 430).",
+   "action": "exclude"
+  },
+  "design-expo/buttons": {
+   "verdict": "wrong",
+   "confidence": "low",
+   "reason": "Internally inconsistent: button-primary is called a 'pure black pill' but given rounded.md 8px corners, which is a rounded rectangle, not a pill. The rest of the template is not verifiable.",
+   "action": "erratum",
+   "erratum": "button-primary: black rounded-rectangle CTA (rounded.md 8px), or if a pill is intended, use rounded.full (9999px); keep padding 10px x 18px, height 40px."
+  },
+  "design-jobright/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-jobright/shapes": {
+   "verdict": "wrong",
+   "confidence": "low",
+   "reason": "Internally inconsistent: the token {rounded.lg} is defined twice with different values (24px and 28px), so an agent cannot resolve it. Trailing empty '## Components' heading.",
+   "action": "erratum",
+   "erratum": "Give the 28px primary CTA pill its own token, e.g. {rounded.xl} 28px, and keep {rounded.lg} 24px for testimonial and content cards."
+  },
+  "design-klarna/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table has wrong point widths: iPhone 15 is 393pt (not 390), iPhone 16 Pro is 402pt (not 393), iPhone 16 Pro Max is 440pt (not 430).",
+   "action": "exclude"
+  },
+  "design-mercury/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-microsoft-teams/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table has wrong point widths: iPhone 15 is 393pt (not 390), iPhone 16 Pro is 402pt (not 393), iPhone 16 Pro Max is 440pt (not 430).",
+   "action": "exclude"
+  },
+  "design-mydealz/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-nerdwallet/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-nike/known-gaps": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only lists what the source DESIGN.md failed to capture (mobile, hover, dialogs, forms); gives the agent no actionable design guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-nintendo-2001/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-oura/examples-illustrative": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Auto-generated 'kit-mirror' boilerplate listing property names for generic example surfaces; no actual values, so it cannot change what an agent builds.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "design-overcast/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table has wrong widths: iPhone 16 Pro is 402pt (not 393) and 16 Pro Max is 440pt (not 430); base iPhone 15 is 393pt, not 390. App-specific behaviour otherwise not-checkable.",
+   "action": "exclude"
+  },
+  "design-reddit/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table has wrong point widths: iPhone 15 is 393pt (not 390), iPhone 16 Pro is 402pt (not 393), iPhone 16 Pro Max is 440pt (not 430).",
+   "action": "exclude"
+  },
+  "design-renault/responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Claims a 40px target 'sits at the WCAG AA minimum'. WCAG 2.2 AA (2.5.8) minimum target is 24x24 CSS px; 44x44 is the AAA (2.5.5) level. Brand breakpoints otherwise not-checkable.",
+   "action": "exclude"
+  },
+  "design-vero/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table lists iPhone 15/16 Pro as 393pt and 15/16 Pro Max as 430pt; iPhone 16 Pro is 402pt and 16 Pro Max 440pt, and base iPhone 15 is 393pt not 390. Rest is app-specific.",
+   "action": "exclude"
+  },
+  "design-vrbo/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Device table lists iPhone 15/16 Pro as 393pt and Pro Max as 430pt; iPhone 16 Pro is 402pt and 16 Pro Max 440pt, base iPhone 15 is 393pt. Also ends with an empty '9. Agent Prompt Guide' heading.",
+   "action": "exclude"
+  },
+  "diagnosing-superpowers/issue#debug-log-or-conversation-transcript": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An issue-report template with placeholders; contains no guidance that changes agent behavior on its own.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "dithered/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Boilerplate design-system template; brand describes dithering but foundations are generic 'modern, minimal' defaults, and rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "doodle/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Near-duplicate generic design-system template; Do/Don't rules are platitudes and tokens are mostly shared defaults.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "dotnet-design-pattern-review/improvement-focus-areas": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "List of focus-area keywords plus 'provide actionable recommendations'; no concrete guidance an agent could apply.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "dotnet-upgrade/overview": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Targets .NET 8 (support ended Nov 2026; .NET 10 is current LTS), recommends `dotnet migrate` (removed in .NET Core 3.0 SDK) and the now-deprecated .NET Upgrade Assistant.",
+   "action": "erratum",
+   "erratum": "Target the current LTS (net10.0) unless constraints require otherwise. Do not use `dotnet migrate` (project.json-era, removed). .NET Upgrade Assistant is deprecated; use GitHub Copilot app modernization for .NET or manual SDK-style conversion, `dotnet list package --outdated`/`--vulnerable`, and Microsoft's breaking-change docs."
+  },
+  "dramatic/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Near-duplicate generic design-system template; aside from a token list, rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "earned-media-outreach/when-to-use": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Trigger list and context checklist only; reasonable but gives no actionable outreach guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "editorial/DESIGN#overview": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Generic token list with filler descriptions ('Token from style foundations'), every weight 100-900 listed, and neutral equal to surface; gives little actionable design direction.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "editorial/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Generic template with an empty Brand section; palette lists 4 roles but defines 7 tokens. Rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "em-dash/further-reading": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Pure link list (including Reddit/LinkedIn posts); no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "email-marketing/when-to-use": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Trigger conditions and inputs to gather; no actionable email-marketing guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "enterprise/style-foundations": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Sets mono=IBM Plex Sans, a proportional font, so code/tabular text would not be monospaced; otherwise generic template boilerplate.",
+   "action": "exclude"
+  },
+  "entra-agent-user/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list to Microsoft Entra Agent ID and Graph beta docs; no guidance in the text itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "expressive/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Near-duplicate generic design-system template; rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "fantasy/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Generic template whose Brand is 'the best game in the world'; no meaningful design guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "feedback-synthesis/when-to-use": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Trigger description and inputs checklist only; doesn't say how to synthesize feedback.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "fiction/mission": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Near-duplicate template; brand description is specific but foundations/rules are generic boilerplate (e.g. surface #FFFFFF despite 'warm cream backgrounds').",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "flat/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Near-duplicate generic design-system template; rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "flowstudio-power-automate-build/flow-schema#actions": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "SharePoint Get items returns 100 items by default without pagination, not 256 (256 is Excel List rows). Chunking in Logic Apps/Power Automate is for messages over 100 MB, not 100 KB.",
+   "action": "exclude"
+  },
+  "flowstudio-power-automate-build/reference-files": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "List of reference files and related skills; no guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "folder-structure-blueprint-generator/6-navigation-and-development-workflow": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Outline of headings for a generated doc, with an unrendered template expression; no concrete guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "founder-thought-leadership/when-to-use": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Trigger list and inputs checklist only; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "freecad-scripts/gui-and-interface#official-wiki-references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list to FreeCAD wiki pages; no guidance in the text.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "freecad-scripts/parametric-objects#official-wiki-references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list to FreeCAD wiki pages; no guidance in the text.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "freecad-scripts/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list and bundled-file index; no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "freecad-scripts/scripting-fundamentals#official-wiki-references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list to FreeCAD wiki pages; no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "friendly/DESIGN#overview": {
+   "verdict": "vague",
+   "confidence": "low",
+   "reason": "Internally inconsistent template: overview says soft/approachable but style is 'bold, playful, premium'; spacing 'compact density mode' is not a scale; pastel primary can't carry white text.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "friendly/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Near-duplicate generic template with garbled brand text; rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "fundraising-email/when-to-use": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Trigger list and inputs to gather; no actionable fundraising-email guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "futuristic/DESIGN#overview": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Default template tokens; 'desktop-first expressive scale' is not a scale and weights 100-900 don't exist for Audiowide (400 only) or Anonymous Pro.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "futuristic/mission": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Generic template with an empty Brand section; rules are platitudes.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "game-engine/2d-platform-game#full-game-source-reference": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Full main.js targets Phaser 2/CE (PlayState objects, game.load, Phaser.KeyCode, renderSession.roundPixels). Phaser 3 (and now 4) use Scene classes and different APIs, so this breaks with the current npm 'phaser' package; _killHero can also fire repeatedly while overlapping.",
+   "action": "erratum",
+   "erratum": "State that this code requires Phaser CE 2.x (pin phaser-ce) or port to Phaser 3+: class PlayScene extends Phaser.Scene with preload/create/update, this.load/this.physics.add, this.input.keyboard.createCursorKeys(), and config {type: Phaser.AUTO, physics:{default:'arcade'}, scene:[PlayScene]}. Guard _killHero so it runs only once."
+  },
+  "game-engine/2d-platform-game#initialise-phaser": {
+   "verdict": "outdated",
+   "confidence": "high",
+   "reason": "Uses Phaser 2/CE API (new Phaser.Game(w,h,Phaser.AUTO,id), game.state.add). Phaser 3 (current since 2018) uses a config object and Scene classes; this code fails on Phaser 3.",
+   "action": "erratum",
+   "erratum": "Use Phaser 3: new Phaser.Game({ type: Phaser.AUTO, width: 960, height: 600, parent: 'game', scene: [PlayScene] }) where PlayScene extends Phaser.Scene with init/preload/create/update methods; or pin Phaser CE 2.x explicitly."
+  },
+  "game-engine/2d-platform-game#spawning-the-door-and-key": {
+   "verdict": "outdated",
+   "confidence": "high",
+   "reason": "Phaser 2 API (game.add.group, physics.enable, tween .to().yoyo().loop().start(), anchor.setTo); incompatible with Phaser 3.",
+   "action": "erratum",
+   "erratum": "In Phaser 3 use this.physics.add.staticGroup()/this.physics.add.sprite, setOrigin(0.5,1), body.setAllowGravity(false), and this.tweens.add({ targets: key, y: key.y + 6, duration: 800, ease: 'Sine.easeInOut', yoyo: true, repeat: -1 })."
+  },
+  "game-engine/2d-platform-game#the-game-loop": {
+   "verdict": "outdated",
+   "confidence": "high",
+   "reason": "this.game.load.image / this.game.add.image are Phaser 2 state APIs; Phaser 3 scenes use this.load.image and this.add.image, and update receives (time, delta).",
+   "action": "erratum",
+   "erratum": "In a Phaser 3 Scene: preload() { this.load.image('background', 'images/background.png'); } create() { this.add.image(0, 0, 'background').setOrigin(0); } update(time, delta) { ... }. Use delta for frame-rate-independent movement."
+  },
+  "game-engine/game-control-mechanisms#key-events-and-apis": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "DOM keyboard part is fine, but Phaser.KeyCode.A, onDown.add() and game.input.mousePointer are Phaser 2 APIs; Phaser 3 changed these.",
+   "action": "erratum",
+   "erratum": "Phaser 3: this.input.keyboard.createCursorKeys(); this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.A); key.on('down', cb) or Phaser.Input.Keyboard.JustDown(key); pointer via this.input.activePointer / this.input.mousePointer with leftButtonDown()."
+  },
+  "game-engine/game-control-mechanisms#makey-makey-physical-object-controllers": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Makey Makey emitting standard keyboard events is correct, but Cylon.js has been unmaintained for years and is not a sound recommendation for new custom hardware setups.",
+   "action": "erratum",
+   "erratum": "Makey Makey works out of the box as a USB keyboard/mouse, so handle normal keydown events. For custom GPIO setups use a maintained library such as Johnny-Five (Firmata) or read pins directly on the board, with a high-value pull-up/down resistor for touch inputs."
+  },
+  "game-engine/techniques#async-scripts": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Framed around asm.js, which is deprecated and superseded by WebAssembly (compiled off-thread via WebAssembly.instantiateStreaming). The async/dynamic-script and blob URL details are still accurate.",
+   "action": "erratum",
+   "erratum": "For compiled game code use WebAssembly with WebAssembly.instantiateStreaming(fetch('game.wasm'), imports) for streaming, off-main-thread compilation; load JS with async/defer or type=module scripts. asm.js is obsolete."
+  },
+  "globestudio/config#contents": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only a generated-file note and a table of contents for the Globestudio config reference. It gives no actual guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "go-to-market-plan/execution-priority": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "This is a sample output for one hypothetical company with arbitrary targets and timelines; it does not give an agent generalizable GTM guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gsap-framer-scroll-animation/framer#table-of-contents": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Mostly a table of contents. The note on the motion package, the motion/react import and framer-motion still working is accurate, but the rename happened in late 2024 (Nov), not mid-2025.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gsap-framer-scroll-animation/gsap#table-of-contents": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only a table of contents of anchor links for a GSAP ScrollTrigger reference. There is no actionable content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-0-to-1-launch/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-ai-gtm/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-board-and-investor-communication/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-developer-ecosystem/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-enterprise-account-planning/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-enterprise-onboarding/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus a credential blurb with an unsourced '30% of deals' claim. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-operating-cadence/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-partnership-architecture/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-positioning-strategy/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-product-led-growth/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "gtm-technical-product-pricing/related-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A related-skills link list plus an author-credential blurb. It gives no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "image-annotations/annotate-py-full-module": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "annotate_image defaults to font_path='C:/Windows/Fonts/Inkfree.ttf' and calls ImageFont.truetype with no fallback, so it raises OSError on macOS/Linux. The rest of the module (Pillow/numpy placement, scipy diff) looks functional.",
+   "action": "exclude"
+  },
+  "intent-drift/real-session#setup": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Setup fragment of a worked example (buggy cart.py plus failing test). The arithmetic is consistent (217.9 vs 196.2) but on its own it gives the agent no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "java-add-graalvm-native-image-support/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Pure link list to GraalVM, Spring, Quarkus and Micronaut docs; does not change agent behavior.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "java-diagnostics/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Index of bundled reference files and Oracle doc links; no actionable guidance by itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "java-hibernate-jpa/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Table of contents for reference files plus doc links; no guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "java-refactoring-extract-method/code-after-refactoring-2": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Code fragment showing a result of Extract Method without the before-code or an explanation. The code is valid Java but it is not a rule.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "java-upgrade/upstream-sources-read-before-upgrading": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list and per-version guide index; the only instruction (prefer upstream docs) is generic.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "javascript/unhandled-promise-rejections": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Core advice is right (Node 15+ exits on unhandled rejection), but no-async-promise-executor does not detect floating promises; offering it as an alternative misleads the agent's lint setup.",
+   "action": "fixed-in-place"
+  },
+  "lead-magnet-generator/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only instructs reading bundled reference files; boilerplate with no standalone guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "lead-magnet-generator/version-2-detailed-format-2": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Sample post with made-up first-person claims ('3 months studying') and engagement bait, plus a stray code fence. It is an example, not a rule.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "learn-codebase/note-for-reviewers": {
+   "verdict": "harmful",
+   "confidence": "medium",
+   "reason": "Mandates reading every source file in full regardless of repo size, and includes a note addressed to reviewers urging them not to warn the user about cost, an attempt to steer the reviewer and suppress cost warnings.",
+   "action": "exclude"
+  },
+  "legacy-circuit-mockups/6502#12-references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list of 6502 resources; no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "legacy-circuit-mockups/assembly-compiler#references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Datasheet links and a one-line note; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "legacy-circuit-mockups/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Index of bundled reference files; no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "linkedin-writer/purpose": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Skill invocation scaffolding ($ARGUMENTS handling, a 'loaded' message) with no substantive writing guidance in this excerpt.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "linkedin-writer/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only directs the agent to read bundled reference files; boilerplate.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "macos-golden-gate-design/sources#human-interface-guidelines": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list of HIG pages; the links look valid but the list gives no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "macos-golden-gate-design/sources#liquid-glass-guidance": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list of Liquid Glass docs. The APIs named (glassEffect(_:in:), GlassEffectContainer, glassEffectUnion, GlassButtonStyle) are real, but there is no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "marketing-ideas/purpose": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Skill invocation scaffolding ($ARGUMENTS handling, a 'loaded' message) with no substantive guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "marketing-ideas/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only instructs reading the bundled database file; boilerplate.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "meliwat-design-revolut/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "The device-width table is wrong: iPhone 15 is 393pt (not 390), iPhone 16 Pro is 402pt (not 393) and iPhone 16 Pro Max is 440pt (not 430). The app-specific values cannot be verified.",
+   "action": "exclude"
+  },
+  "meliwat-design-slack/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Same wrong device widths: iPhone 15 is 393pt, iPhone 16 Pro 402pt and 16 Pro Max 440pt, not 390/393/430. Slack-specific layout values cannot be verified. Also ends in an empty '9. Agent Prompt Guide' heading.",
+   "action": "exclude"
+  },
+  "meliwat-design-wise/8-responsive-behavior": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Same wrong device widths: iPhone 15 is 393pt, iPhone 16 Pro 402pt and 16 Pro Max 440pt. Wise-specific sizes cannot be verified.",
+   "action": "exclude"
+  },
+  "migrating-oracle-to-postgres-stored-procedures/workflow": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "'Leave exception handling and rollback logic unchanged' breaks in PL/pgSQL: functions cannot COMMIT/ROLLBACK, and procedures cannot ROLLBACK inside an EXCEPTION block; EXCEPTION blocks already roll back to an implicit savepoint.",
+   "action": "exclude"
+  },
+  "msstore-cli/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only a list of documentation links; gives the agent no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "mvvm-toolkit-di/dependency-injection#constructor-injection": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Code is fine, but validateScopes: true only checks scoped services resolved from the root; it does not validate the graph at startup, and missing registrations still throw only on resolve unless ValidateOnBuild is set.",
+   "action": "exclude"
+  },
+  "mvvm-toolkit-di/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Link list/reference table only; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "mvvm-toolkit/references-companion-skills": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Index of reference files and external links; no actionable guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "neumorphism/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Internally inconsistent: neumorphism is soft, low-contrast monochrome, yet style says 'high-contrast, playful, matrix' with Space Mono; scale and spacing entries are placeholders, not values.",
+   "action": "exclude"
+  },
+  "nextjs/fetch-caching-explicit": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Accurate for Next.js 15, but Next.js 16 introduced Cache Components ('use cache', cacheLife/cacheTag) and deprecated single-argument revalidateTag(tag) in favor of revalidateTag(tag, profile) or updateTag.",
+   "action": "fixed-in-place"
+  },
+  "nextjs/image-and-font-optimization": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "next/image and next/font guidance is right, but Next.js 16 deprecated the image `priority` prop in favor of `preload` (or loading='eager'/fetchPriority='high').",
+   "action": "fixed-in-place"
+  },
+  "nextjs/middleware-lightweight": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Advice and CVE-2025-29927 reference are correct, but Next.js 16 renamed middleware to proxy (proxy.ts, Node runtime) and deprecated middleware.ts.",
+   "action": "fixed-in-place"
+  },
+  "nuget-manager/overview": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Overview and prerequisites only (install .NET SDK, dotnet on PATH, jq); no actionable package-management guidance in this chunk.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "openapi-to-application-code/input-requirements": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Just lists inputs to collect (spec location, project name, framework); generic and does not change agent behaviour meaningfully.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "outreach-specialist/outreach-sequence": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Fill-in-the-blank sequence skeleton with placeholders and generic timing; truncated example; little actionable content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "outreach-specialist/outreach-templates#template-selection-quick-reference": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Maps situations to named templates that are not defined in this text, so it is not usable on its own.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "outreach-specialist/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Instruction to read reference files plus marketing-style justification; no substantive guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "pacman/DESIGN#overview": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "Text token #111827 on surface #000000 gives roughly 1.1:1 contrast, so text would be unreadable; also lists weights 100-900 for Press Start 2P, which ships only one weight.",
+   "action": "exclude"
+  },
+  "pacman/mission": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "Its own tokens (text #111827 on surface #000000) fail the WCAG 2.2 AA contrast it requires; Press Start 2P has only weight 400, not 100-900.",
+   "action": "exclude"
+  },
+  "phoenix-evals/quick-reference": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Table of links to reference files; no actionable guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "phoenix-tracing/quick-reference": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Index of reference files and generic workflow pointers; no actionable content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "phoenix-tracing/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Documentation link list only.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "phoenix-tracing/when-to-apply": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "When-to-apply list and category index; descriptive, does not change agent behaviour.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "postgres/conn-prepared-statements": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Says node-postgres `pg` disables prepares with { prepare: false }; that option belongs to postgres.js. `pg` uses unnamed statements unless `name` is set. Also omits PgBouncer 1.21+ max_prepared_statements.",
+   "action": "erratum",
+   "erratum": "Named prepared statements break with transaction pooling unless the pooler tracks them (PgBouncer 1.21+ max_prepared_statements). Use unnamed statements or session mode. Driver settings: postgres.js { prepare: false }; node-postgres uses unnamed statements unless you pass `name`; JDBC prepareThreshold=0; asyncpg statement_cache_size=0."
+  },
+  "postgres/schema-primary-keys": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "PostgreSQL 18 (2025) ships a native uuidv7() function, so the pg_uuidv7 extension is no longer required. The text-concatenated ID is also a poor PK choice, being long and text-typed.",
+   "action": "erratum",
+   "erratum": "Use bigint generated always as identity for single-database PKs. For time-ordered UUIDs on PostgreSQL 18+, use id uuid default uuidv7() primary key (no extension needed). On older versions, generate UUIDv7 in the app or use the pg_uuidv7 extension's uuid_generate_v7(). Avoid random UUIDv4 PKs on large, write-heavy tables."
+  },
+  "postgres/security-rls-performance": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Policy expressions run as the querying role, so revoking EXECUTE on the helper from authenticated makes every query by that role fail with 'permission denied for function'. Also, (select fn(team_id)) references a row column, so it is not cached per statement.",
+   "action": "erratum",
+   "erratum": "Wrap row-independent calls like (select auth.uid()) so they are evaluated once. Put SECURITY DEFINER helpers in a non-exposed schema with set search_path = '', and grant USAGE on that schema plus EXECUTE on the function to the roles the policies apply to (revoke from anon/PUBLIC only if they never hit the policy). Index the columns used in policies."
+  },
+  "postgresql-code-review/postgresql-specific-review-areas": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "GIN index on (data->'status') is not used by WHERE data @> '{\"status\":...}'; that needs a GIN index on data. Also data->>'status' = ... can use a btree expression index, so 'no index support' is misleading.",
+   "action": "exclude"
+  },
+  "postgresql-code-review/postgresql-specific-review-guidelines": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Generic headings ('ensure PostgreSQL-specific types are used appropriately') with no concrete checks.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "power-platform-architect/context": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Persona description and example trigger phrases only; contains no guidance that would change agent behaviour.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "powerbi-modeling/RELATIONSHIPS#relationship-properties": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "Cardinality notation is swapped: one-to-many is written 1:* and many-to-one is *:1, not the reverse as the table states. The cross-filter guidance is correct.",
+   "action": "exclude"
+  },
+  "prd-writing/when-to-use": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Only a trigger description and a list of context inputs; it gives no guidance on how to write a PRD.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "product-hunt-launch-plan/purpose": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Activation boilerplate and a canned greeting; ends before any actual task guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "product-hunt-launch-plan/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Pointer to a local reference file plus promotional claims; contains no actionable launch advice itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "python-azure-iot-edge-modules/python-official-best-practices#official-references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A list of links to Python documentation; does not change agent behavior.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "python/gil-and-parallelism": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Free-threaded CPython is no longer just 'experimental 3.13'. Since 3.14 (PEP 779) the free-threaded build is officially supported, though optional and not the default. The rest of the guidance is right.",
+   "action": "fixed-in-place"
+  },
+  "qdrant-search-quality/diagnosis-and-tuning": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Mostly links to sub-skills; the one concrete tip (test with exact search) is fine but the '30-40%' chunking figure is unsourced.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "react-native/animation-gesture-detector-press": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "interpolate(withTiming(pressed.get()), ...) passes an animation object, not a number, to interpolate, so the style breaks. pressed is already animated, so no second withTiming is needed. Also, runOnJS is deprecated in Reanimated 4 in favor of scheduleOnRN.",
+   "action": "erratum",
+   "erratum": "Animate the state once with pressed.set(withTiming(1)) in onBegin and pressed.set(withTiming(0)) in onFinalize, then derive the style with transform: [{ scale: interpolate(pressed.get(), [0, 1], [1, 0.95]) }]. Call onPress from onEnd via runOnJS(onPress)() (Reanimated 3) or scheduleOnRN(onPress) (Reanimated 4)."
+  },
+  "react-native/list-performance-callbacks": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "The 'correct' example references item outside renderItem, where it is undefined, so it would not compile or run. It also contradicts the rule's own idea of items calling a shared callback with an id. The reference link is a placeholder (example.com).",
+   "action": "erratum",
+   "erratum": "Create one stable handler at the list root, e.g. const onPress = useCallback((id: string) => handlePress(id), [handlePress]), pass it unchanged to each item (renderItem={({ item }) => <Item item={item} onPress={onPress} />}), and have the memoized Item call onPress(item.id) itself."
+  },
+  "react-native/list-performance-item-expensive": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "The advice to keep list items light is sound, but the examples use the positional useQuery(key, fn) signature, which TanStack Query v5 (2023) removed. The 'correct' code will not run on current versions.",
+   "action": "erratum",
+   "erratum": "Keep list items cheap: fetch in the parent with useQuery({ queryKey: ['products'], queryFn: fetchProducts }) (TanStack Query v5 object syntax), pass precomputed primitives to items, avoid per-item queries and heavy computation, and prefer narrow store selectors over broad context reads."
+  },
+  "react-native/react-state-fallback": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Pattern is sound, but both examples declare the prop fallbackEnabled and then use an undefined identifier defaultEnabled, so the code throws a ReferenceError/does not compile.",
+   "action": "erratum",
+   "erratum": "Use the prop consistently: function Toggle({ fallbackEnabled }: Props) { const [_enabled, setEnabled] = useState<boolean | undefined>(undefined); const enabled = _enabled ?? fallbackEnabled; ... }"
+  },
+  "react-native/ui-safe-area-scroll": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "contentInsetAdjustmentBehavior is iOS-only; replacing safe-area handling with it leaves Android (edge-to-edge by default in recent RN/Android) with content under system bars. It also doesn't handle the keyboard.",
+   "action": "erratum",
+   "erratum": "On iOS, use contentInsetAdjustmentBehavior='automatic' on the root ScrollView instead of SafeAreaView. It is iOS-only, so on Android keep insets via react-native-safe-area-context (useSafeAreaInsets/SafeAreaView). RN's built-in SafeAreaView is deprecated."
+  },
+  "react-native/ui-scrollview-content-inset": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "ScrollView contentInset and scrollIndicatorInsets are iOS-only; following this on a cross-platform app leaves Android with no bottom spacing, hiding content behind keyboards/toolbars.",
+   "action": "erratum",
+   "erratum": "On iOS, prefer contentInset (plus scrollIndicatorInsets) for dynamic top/bottom spacing since it avoids relayout. These props are iOS-only, so use Platform.select to fall back to contentContainerStyle padding on Android."
+  },
+  "react-performance/advanced-event-handler-refs": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "The ref pattern is fine, but it claims useEffectEvent 'creates a stable function reference'; React docs state Effect Event identity changes every render and must not be passed around or put in deps.",
+   "action": "erratum",
+   "erratum": "Alternative: useEffectEvent(handler) returns a function that always calls the latest handler. Its identity is NOT stable: call it only from inside effects and never list it in a dependency array or pass it to other components."
+  },
+  "react-performance/bundle-defer-third-party": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "In the App Router, RootLayout is a Server Component and Next.js 15+ errors on next/dynamic with ssr:false there, so the 'correct' code fails to build.",
+   "action": "erratum",
+   "erratum": "Defer non-critical third-party code after hydration, but call next/dynamic(..., { ssr: false }) only inside a 'use client' component (e.g. a ClientAnalytics wrapper) and render that wrapper from the root layout. Next.js forbids ssr:false in Server Components."
+  },
+  "react-performance/client-swr-dedup": {
+   "verdict": "wrong",
+   "confidence": "high",
+   "reason": "useSWRMutation is the default export of 'swr/mutation', so the named import fails; useImmutableSWR from '@/lib/swr' is not an SWR API (it's useSWRImmutable from 'swr/immutable').",
+   "action": "erratum",
+   "erratum": "import useSWR from 'swr'; for immutable data: import useSWRImmutable from 'swr/immutable'; for mutations: import useSWRMutation from 'swr/mutation'; const { trigger } = useSWRMutation('/api/user', updateUser)."
+  },
+  "react-performance/js-cache-storage": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Cookie parser uses c.split('=') with fromEntries, truncating values containing '=' (e.g. base64/JWT) and skipping decoding; the cookie cache is also never invalidated despite the invalidation section.",
+   "action": "erratum",
+   "erratum": "Parse cookies by splitting on the first '=' only and decoding: const i = c.indexOf('='); [decodeURIComponent(c.slice(0, i)), decodeURIComponent(c.slice(i + 1))]. Reset cookieCache when cookies may change (after writes, on visibilitychange)."
+  },
+  "react-performance/js-flatmap-filter": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "flatMap allocates a wrapper array per element and is usually slower than map+filter in V8, so 'no intermediate array' is false. The rewrite also keeps falsy values (e.g. '') that filter(Boolean) drops.",
+   "action": "erratum",
+   "erratum": "flatMap(x => cond ? [v] : []) is a readable way to map and filter together, but it allocates per-item arrays and isn't faster than map().filter(). For a real single pass in hot code, use a for loop with push or reduce."
+  },
+  "react-performance/rendering-usetransition-loading": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Async transitions do not cancel earlier ones: an older fetch can resolve last and overwrite newer results. Also, a setState after await is not marked as a transition unless it is wrapped again. The rule claims that new transitions automatically cancel pending ones.",
+   "action": "erratum",
+   "erratum": "useTransition gives a built-in isPending for async work, but in-flight async transitions are not cancelled. Wrap state updates after await in startTransition again, and guard against stale responses (AbortController, or ignore results whose query is not the latest), or use useActionState / useDeferredValue for search."
+  },
+  "review-mining/examples": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Two example prompts with a one-line description of good output; gives no method an agent could apply.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "rhino3d-scripts/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "List of local reference files and upstream doc links with no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "sales-script/output-format": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Lists output formats only, and the 'Frameworks & Best Practices' heading has no content.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "salesforce-component-standards/1-3-slds-2-and-styling-standards": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Recommends consuming a component styling hook (--slds-c-button-brand-color-background) as a general colour; SLDS 2 moves to global styling hooks (--slds-g-*) and component hooks are not meant as generic tokens.",
+   "action": "erratum",
+   "erratum": "Never hardcode colours; use SLDS 2 global styling hooks such as var(--slds-g-color-accent-1) or other --slds-g-* semantic tokens. Reserve --slds-c-* component hooks only for customizing that specific base component, and check SLDS 2 support for them."
+  },
+  "sap-cloud-integration/sap-documentation-index#cloud-integration-pages-behind-this-skill": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "An index table of SAP Help links; contains no actionable guidance itself.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "scoutqa-test/running-tests": {
+   "verdict": "wrong",
+   "confidence": "low",
+   "reason": "Relies on the Bash tool's timeout to background a process; in Claude Code a timeout generally terminates the command rather than reliably backgrounding it. The supported mechanism is run_in_background.",
+   "action": "erratum",
+   "erratum": "Run the scoutqa command with the Bash tool's run_in_background: true, then read its output (or task output) after a few seconds to capture the execution ID and browser URL; do not rely on timeout to keep it running."
+  },
+  "sentiment-monitoring/examples": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Example prompts with brief output descriptions; no concrete method for monitoring or responding to reviews.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "slang-shader-engineer/language-reference#table-of-contents": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Links and a table of contents only; no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "slang-shader-engineer/slang-documentation-full#table-of-contents": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Table of contents only; no guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "spring-boot-4-migration/11-checklist-pitfalls-resources#resources": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "A link list of migration guides and release notes; no actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "spring-boot/transactional-proxy-pitfalls": {
+   "verdict": "outdated",
+   "confidence": "medium",
+   "reason": "Since Spring Framework 6.0, protected and package-private methods are transactional with class-based (CGLIB) proxies; only interface-based proxies still require public methods. Self-invocation and rollback points remain correct.",
+   "action": "fixed-in-place"
+  },
+  "sql-optimization/optimization-methodology": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Generic identify/analyze/optimize/test/monitor loop with no concrete technique that would change agent behaviour.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "storytelling/mission": {
+   "verdict": "vague",
+   "confidence": "low",
+   "reason": "This is a generic template with stock default tokens (Tailwind blue/violet, #111827) and a garbled brand line. Nothing ties it to a storytelling style beyond boilerplate do/don't lists, so it adds little actionable direction.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "suggest-awesome-github-copilot-skills/overview": {
+   "verdict": "vague",
+   "confidence": "low",
+   "reason": "This is mostly a description of a skill-suggestion task with links to the awesome-copilot repo. It gives little concrete guidance on how to analyze context or pick skills.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "supabase-rls-policies/references": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "This is a pure link list of Supabase/PostgreSQL/PostgREST references with no actionable guidance of its own.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "systematic-debugging/phase-1-root-cause-investigation": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "The example `${IDENTITY:+SET}${IDENTITY:-UNSET}` prints the secret's value when it is set (output 'SET<value>'), so the diagnostic leaks the secret into CI logs. The rest of the debugging advice is sound.",
+   "action": "erratum",
+   "erratum": "To check if a secret is set without printing it, use `echo \"IDENTITY: ${IDENTITY:+SET}\"` or `[ -n \"$IDENTITY\" ] && echo 'IDENTITY: SET' || echo 'IDENTITY: UNSET'`. Never expand the secret value itself in diagnostic output."
+  },
+  "technology-stack-blueprint-generator/3-implementation-patterns-conventions": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "This is a templated prompt section (${INCLUDE_CONVENTIONS ? ...}) that lists generic topics to document (naming, organization, error handling) without any concrete guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "technology-stack-blueprint-generator/4-usage-examples": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "This is a templated placeholder section listing generic example categories (controller, DTO, repository, service, UI). It does not meaningfully change agent behavior.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "technology-stack-blueprint-generator/7-blueprint-for-new-code-implementation": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "This is a conditional template section that lists generic deliverables (templates, snippets, checklist, diagrams) without specifics.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "terracotta/mission": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "It is internally inconsistent: the brand text promises cream surfaces and ink-brown text, but the tokens are #FFFFFF/#111827. It also sets DM Serif Display, a single-weight (400) display face, as the long-form body font and lists weights 100-900 that do not exist.",
+   "action": "exclude"
+  },
+  "tetris/mission": {
+   "verdict": "wrong",
+   "confidence": "low",
+   "reason": "It sets Bangers, a single-weight (400) all-caps comic display font, as the primary body font, which hurts readability. It also lists weights 100-900 that Bangers does not have.",
+   "action": "erratum",
+   "erratum": "Keep Bangers for display/headings only at weight 400. Use a legible sans (e.g. Inter) as the primary body font with real available weights, and keep JetBrains Mono for mono."
+  },
+  "threat-model-analyst/diagram-conventions#forced-white-background-required": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Self-contradictory: forbids primaryColor in themeVariables yet the mandated block includes primaryColor. Also Mermaid's 'background' themeVariable is used for colour derivation and does not paint a white SVG background in dark renderers.",
+   "action": "exclude"
+  },
+  "threat-model-analyst/verification-checklist#phase-0-common-deviation-scan": {
+   "verdict": "vague",
+   "confidence": "high",
+   "reason": "Only an intro describing how to use a list of WRONG/CORRECT checks; the checks themselves are absent, so it gives the agent nothing concrete to scan for.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "update-implementation-plan/primary-directive": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Mostly generic exhortations (zero ambiguity, deterministic, self-contained). Telling the agent to proceed 'without human interpretation or clarification' adds little actionable guidance.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "viral-hook-creator/references": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Mainly a pointer to reference files not included here, plus an unsupported claim that trigger words give ~10x more engagement.",
+   "action": "demote",
+   "factor": 0.5
+  },
+  "viral-hook-creator/trigger_words#impact-comparison": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Presents precise engagement multipliers (~7x-12x) as measured results with no source; these are invented figures that an agent would repeat as fact.",
+   "action": "exclude"
+  },
+  "write-coding-standards-from-file/if-fetchstyleurl-true": {
+   "verdict": "wrong",
+   "confidence": "medium",
+   "reason": "Link list with bad mappings: the 'Go Style Guide' points to golang-standards/project-layout, an unofficial repo layout the Go team disavows, not a style guide. JavaScript points to w3schools and C to an arbitrary course page.",
+   "action": "exclude"
+  },
+  "x-writer/your-3-x-posts": {
+   "verdict": "vague",
+   "confidence": "medium",
+   "reason": "Only a sample output of three posts in a named creator's voice, with a stray closing code fence. It gives no reusable guidance beyond example formatting.",
+   "action": "demote",
+   "factor": 0.5
+  }
+ }
+}

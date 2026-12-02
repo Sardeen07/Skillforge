@@ -590,6 +590,18 @@ class Context:
         q = _library_json(root or DEFAULT_LIBRARY, 'quality.json', {})
         self.excluded = {k: v for k, v in (q.get('exclude') or {}).items()} if isinstance(q, dict) else {}
         self.demote = {k: float(v) for k, v in (q.get('demote') or {}).items()} if isinstance(q, dict) else {}
+        # Corrections to imported rules whose original wording is kept (approved review).
+        self.errata = {k: str(v) for k, v in (q.get('errata') or {}).items()} if isinstance(q, dict) else {}
+        self.errata_date = ((q.get('review') or {}).get('applied_on') or '') if isinstance(q, dict) else ''
+
+    def delivered_text(self, rule):
+        """A rule's delivery text, with its correction appended when one was approved."""
+        text = rule.get('delivery', rule['text'])
+        fix = self.errata.get(rule['id'])
+        if not fix:
+            return text
+        when = f' ({self.errata_date})' if self.errata_date else ''
+        return f"{text.rstrip()}\n\n**SkillForge correction{when}:** {fix}"
 
 
 def rank(index_data, idx, parts, stack=(), context=None):

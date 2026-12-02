@@ -224,9 +224,9 @@
 {"id":"api-design/rate-limiting-api","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[1.0,0.7,0.5,81,11,0.8]}
 {"id":"api-design/timeouts-and-long-operations","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,84,6,0.8]}
 {"id":"api-design/filtering-and-sparse-fields","mode":"coding","score":74,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,75,5,0.8]}
-{"id":"api-design/webhook-signature-verification","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,95,12,0.8]}
+{"id":"api-design/webhook-signature-verification","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,95,11,0.8]}
 {"id":"api-design/webhook-delivery","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,90,10,0.8]}
-{"id":"api-design/conditional-requests-etags","mode":"coding","score":92,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,1.0,90,11,0.8]}
+{"id":"api-design/conditional-requests-etags","mode":"coding","score":92,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,1.0,90,10,0.8]}
 {"id":"apple-appstore-reviewer/specific-instructions","mode":"community","score":80,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,476,25,0.6]}
 {"id":"apple-appstore-reviewer/inputs-you-should-look-for","mode":"community","score":68,"action":"keep","signals":[0.32,0.7,0.5,428,46,0.6]}
 {"id":"apple-appstore-reviewer/review-method-follow-this-order","mode":"community","score":72,"action":"keep","signals":[0.67,0.4,0.5,265,20,0.6]}
@@ -781,7 +781,7 @@
 {"id":"ci-cd/least-privilege-token","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,107,4,0.8]}
 {"id":"ci-cd/untrusted-input-injection","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,111,7,0.8]}
 {"id":"ci-cd/cache-dependencies-ci","mode":"coding","score":80,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,108,5,0.8]}
-{"id":"ci-cd/fast-feedback-pipeline","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,104,10,0.8]}
+{"id":"ci-cd/fast-feedback-pipeline","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,104,11,0.8]}
 {"id":"ci-cd/build-once-deploy-many","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,78,9,0.8]}
 {"id":"ci-cd/protected-deployments","mode":"coding","score":80,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,92,7,0.8]}
 {"id":"ci-cd/flaky-tests-ci","mode":"coding","score":90,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,1.0,102,7,0.8]}
@@ -882,7 +882,7 @@
 {"id":"code-quality/comments-explain-why","mode":"coding","score":88,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,1.0,85,9,0.8]}
 {"id":"code-quality/make-illegal-states-unrepresentable","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,106,7,0.8]}
 {"id":"code-quality/dead-code-and-flags","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,89,10,0.8]}
-{"id":"code-quality/consistent-formatting-automation","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,71,14,0.8]}
+{"id":"code-quality/consistent-formatting-automation","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,71,15,0.8]}
 {"id":"code-review/overview","mode":"community","score":89,"action":"keep","signals":[1.0,0.7,1.0,263,13,0.6]}
 {"id":"code-review/review-priorities","mode":"community","score":78,"action":"keep","signals":[0.91,0.4,0.5,154,9,0.6]}
 {"id":"code-review/repository-fit","mode":"community","score":69,"action":"keep","signals":[0.58,0.4,0.5,363,24,0.6]}
@@ -5166,7 +5166,7 @@
 {"id":"distributed-systems/retries-backoff-jitter","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,146,21,0.8]}
 {"id":"distributed-systems/idempotent-consumers","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,100,9,0.8]}
 {"id":"distributed-systems/transactional-outbox","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,96,9,0.8]}
-{"id":"distributed-systems/cache-aside-invalidation","mode":"coding","score":78,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,103,6,0.8]}
+{"id":"distributed-systems/cache-aside-invalidation","mode":"coding","score":78,"action":"review","flags":["conflict-candidate"],"conflicts":[{"rule":"nextjs/fetch-caching-explicit","term":"cach"}],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,103,6,0.8]}
 {"id":"distributed-systems/cache-stampede","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,90,13,0.8]}
 {"id":"distributed-systems/circuit-breaker-bulkhead","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,88,8,0.8]}
 {"id":"distributed-systems/background-job-design","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,96,14,0.8]}
@@ -5689,7 +5689,7 @@
 {"id":"fluentui-blazor/THEMING#design-token-classes-di-based-advanced","mode":"community","score":74,"action":"keep","signals":[0.42,1.0,0.5,246,30,0.6]}
 {"id":"flutter/const-and-small-widgets","mode":"coding","score":75,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,89,3,0.8]}
 {"id":"flutter/lazy-lists-flutter","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,79,12,0.8]}
-{"id":"flutter/mounted-check-async","mode":"coding","score":72,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,79,4,0.8]}
+{"id":"flutter/mounted-check-async","mode":"coding","score":74,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,79,5,0.8]}
 {"id":"flutter/dispose-controllers","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,68,8,0.8]}
 {"id":"flutter/state-management-choice","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,82,9,0.8]}
 {"id":"flutter/heavy-work-isolates","mode":"coding","score":74,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,79,5,0.8]}
@@ -6260,7 +6260,7 @@
 {"id":"go/context-propagation","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,83,7,0.8]}
 {"id":"go/goroutine-leaks","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,89,9,0.8]}
 {"id":"go/data-races","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,83,7,0.8]}
-{"id":"go/loop-variable-capture","mode":"coding","score":46,"action":"review","flags":["descriptive"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.0,0.7,0.5,78,4,0.8]}
+{"id":"go/loop-variable-capture","mode":"coding","score":44,"action":"review","flags":["descriptive"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.0,0.7,0.5,78,3,0.8]}
 {"id":"go/http-server-timeouts","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,98,10,0.8]}
 {"id":"go/defer-in-loops","mode":"coding","score":64,"action":"keep","flags":["generic"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,70,1,0.8]}
 {"id":"go/interfaces-small","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,80,4,0.8]}
@@ -6629,7 +6629,7 @@
 {"id":"java/try-with-resources","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,95,9,0.8]}
 {"id":"java/optional-usage","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,101,6,0.8]}
 {"id":"java/concurrent-collections","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,110,16,0.8]}
-{"id":"java/executor-lifecycle","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,128,15,0.8]}
+{"id":"java/executor-lifecycle","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,128,14,0.8]}
 {"id":"java/string-building","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,84,4,0.8]}
 {"id":"java/immutability-defaults","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,90,4,0.8]}
 {"id":"java/checked-exceptions-boundaries","mode":"coding","score":92,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,1.0,102,8,0.8]}
@@ -6889,7 +6889,7 @@
 {"id":"java-upgrade/upstream-sources#jdk","mode":"community","score":64,"action":"keep","flags":["link-heavy"],"signals":[1.0,0.7,0.5,257,10,0.6]}
 {"id":"java-upgrade/upstream-sources#build-tools-and-agents","mode":"community","score":83,"action":"keep","signals":[0.95,0.7,0.5,328,17,0.6]}
 {"id":"javascript/strict-equality","mode":"coding","score":78,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.83,0.7,0.5,95,6,0.8]}
-{"id":"javascript/unhandled-promise-rejections","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"wrong","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,115,14,0.8]}
+{"id":"javascript/unhandled-promise-rejections","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"wrong","confidence":"medium"},"review_action":"rewrite","signals":[0.83,0.7,0.5,147,16,0.8]}
 {"id":"javascript/promise-all-for-independent-work","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,109,6,0.8]}
 {"id":"javascript/array-methods-mutation","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,104,10,0.8]}
 {"id":"javascript/number-precision","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,104,16,0.8]}
@@ -7865,7 +7865,7 @@
 {"id":"mongodb/model-for-access-patterns","mode":"coding","score":76,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,83,5,0.8]}
 {"id":"mongodb/esr-index-rule","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,83,7,0.8]}
 {"id":"mongodb/nosql-injection","mode":"coding","score":78,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.83,0.7,0.5,105,6,0.8]}
-{"id":"mongodb/write-concern-durability","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,85,10,0.8]}
+{"id":"mongodb/write-concern-durability","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,85,9,0.8]}
 {"id":"mongodb/atomic-update-operators","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,102,7,0.8]}
 {"id":"mongodb/aggregation-early-filter","mode":"coding","score":80,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,82,5,0.8]}
 {"id":"mongodb/schema-validation-mongo","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,83,6,0.8]}
@@ -8016,12 +8016,12 @@
 {"id":"next-intl-add-language/overview","mode":"community","score":71,"action":"keep","signals":[0.67,0.7,0.5,161,6,0.6]}
 {"id":"nextjs/server-components-default","mode":"coding","score":72,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,99,2,0.8]}
 {"id":"nextjs/server-actions-authorize","mode":"coding","score":76,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,0.5,91,5,0.8]}
-{"id":"nextjs/fetch-caching-explicit","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,107,8,0.8]}
+{"id":"nextjs/fetch-caching-explicit","mode":"coding","score":87,"action":"review","flags":["conflict-candidate"],"conflicts":[{"rule":"distributed-systems/cache-aside-invalidation","term":"cach"}],"model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,162,12,0.8]}
 {"id":"nextjs/no-secrets-in-client","mode":"coding","score":70,"action":"keep","flags":["generic"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,92,1,0.8]}
 {"id":"nextjs/parallel-data-loading","mode":"coding","score":60,"action":"keep","flags":["descriptive"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.0,0.7,0.5,95,7,0.8]}
-{"id":"nextjs/image-and-font-optimization","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,87,10,0.8]}
+{"id":"nextjs/image-and-font-optimization","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,104,14,0.8]}
 {"id":"nextjs/route-handler-validation","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,83,7,0.8]}
-{"id":"nextjs/middleware-lightweight","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,103,7,0.8]}
+{"id":"nextjs/middleware-lightweight","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,120,9,0.8]}
 {"id":"nextjs/loading-and-error-boundaries","mode":"coding","score":60,"action":"keep","flags":["descriptive"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.0,0.7,0.5,90,7,0.8]}
 {"id":"nextjs/generate-metadata-and-static-params","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,81,8,0.8]}
 {"id":"node-express/async-error-handling-express","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,109,10,0.8]}
@@ -8762,9 +8762,9 @@
 {"id":"python/logging-not-print","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,84,4,0.8]}
 {"id":"python/virtualenv-and-pinning","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,111,11,0.8]}
 {"id":"python/float-money","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,101,16,0.8]}
-{"id":"python/timezone-aware-datetimes","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,111,18,0.8]}
+{"id":"python/timezone-aware-datetimes","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,111,17,0.8]}
 {"id":"python/pytest-fixtures-and-parametrize","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,99,11,0.8]}
-{"id":"python/gil-and-parallelism","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,104,13,0.8]}
+{"id":"python/gil-and-parallelism","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,128,15,0.8]}
 {"id":"python/pathlib-and-encoding","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[1.0,0.7,0.5,89,13,0.8]}
 {"id":"python/enum-for-closed-sets","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,75,8,0.8]}
 {"id":"python-azure-iot-edge-modules/when-to-use","mode":"community","score":71,"action":"keep","signals":[0.64,0.4,0.5,448,34,0.6]}
@@ -8942,7 +8942,7 @@
 {"id":"react-native/react-state-dispatcher","mode":"coding","score":94,"action":"keep","model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[1.0,1.0,1.0,511,12,0.6]}
 {"id":"react-native/react-state-fallback","mode":"coding","score":74,"action":"keep","model_review":{"verdict":"wrong","confidence":"medium"},"review_action":"rewrite","signals":[0.42,1.0,0.5,376,24,0.6]}
 {"id":"react-native/react-state-minimize","mode":"coding","score":94,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,1.0,1.0,379,16,0.6]}
-{"id":"react-native/rendering-no-falsy-and","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.83,1.0,0.5,400,13,0.6]}
+{"id":"react-native/rendering-no-falsy-and","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.83,1.0,0.5,400,14,0.6]}
 {"id":"react-native/rendering-text-in-text-component","mode":"coding","score":76,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,1.0,0.5,132,3,0.6]}
 {"id":"react-native/scroll-position-no-state","mode":"coding","score":90,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.83,1.0,1.0,429,19,0.6]}
 {"id":"react-native/state-ground-truth","mode":"coding","score":79,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.39,1.0,1.0,485,34,0.6]}
@@ -8955,7 +8955,7 @@
 {"id":"react-native/ui-safe-area-scroll","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"wrong","confidence":"medium"},"review_action":"rewrite","signals":[0.56,1.0,1.0,336,18,0.6]}
 {"id":"react-native/ui-scrollview-content-inset","mode":"coding","score":94,"action":"keep","model_review":{"verdict":"wrong","confidence":"medium"},"review_action":"rewrite","signals":[1.0,1.0,1.0,269,16,0.6]}
 {"id":"react-native/ui-styling","mode":"coding","score":89,"action":"keep","model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[1.0,1.0,0.5,491,48,0.6]}
-{"id":"react-performance/advanced-effect-event-deps","mode":"coding","score":89,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,1.0,0.5,387,11,0.6]}
+{"id":"react-performance/advanced-effect-event-deps","mode":"coding","score":89,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,1.0,0.5,387,12,0.6]}
 {"id":"react-performance/advanced-event-handler-refs","mode":"coding","score":89,"action":"keep","model_review":{"verdict":"wrong","confidence":"medium"},"review_action":"rewrite","signals":[1.0,1.0,0.5,324,10,0.6]}
 {"id":"react-performance/advanced-init-once","mode":"coding","score":89,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,1.0,0.5,184,9,0.6]}
 {"id":"react-performance/advanced-use-latest","mode":"coding","score":64,"action":"keep","flags":["descriptive"],"model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.0,1.0,0.5,215,9,0.6]}
@@ -9358,7 +9358,7 @@
 {"id":"rust/shared-state-concurrency","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,94,8,0.8]}
 {"id":"rust/iterators-over-indexing","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,80,9,0.8]}
 {"id":"rust/unsafe-minimal","mode":"coding","score":92,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,1.0,91,10,0.8]}
-{"id":"rust/clippy-and-fmt","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,72,12,0.8]}
+{"id":"rust/clippy-and-fmt","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,72,13,0.8]}
 {"id":"rust/string-types","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,83,9,0.8]}
 {"id":"rust/serde-validation","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,90,10,0.8]}
 {"id":"rust/rust-error-context","mode":"coding","score":90,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,1.0,88,7,0.8]}
@@ -9668,7 +9668,7 @@
 {"id":"sponsor-finder/step-5-find-funding-links","mode":"community","score":89,"action":"keep","signals":[1.0,1.0,0.5,828,42,0.6]}
 {"id":"sponsor-finder/sponsor-finder-report","mode":"community","score":76,"action":"keep","signals":[0.49,1.0,0.5,629,28,0.6]}
 {"id":"sponsor-finder/critical-rules","mode":"community","score":84,"action":"keep","signals":[1.0,0.7,0.5,319,25,0.6]}
-{"id":"spring-boot/transactional-proxy-pitfalls","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,114,7,0.8]}
+{"id":"spring-boot/transactional-proxy-pitfalls","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"outdated","confidence":"medium"},"review_action":"rewrite","signals":[1.0,0.7,0.5,161,10,0.8]}
 {"id":"spring-boot/jpa-n-plus-one","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,104,9,0.8]}
 {"id":"spring-boot/constructor-injection","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,90,4,0.8]}
 {"id":"spring-boot/configuration-properties","mode":"coding","score":80,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,96,5,0.8]}
@@ -9814,7 +9814,7 @@
 {"id":"sql/joins-vs-subqueries","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,95,8,0.8]}
 {"id":"sql/keyset-pagination-sql","mode":"coding","score":83,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[0.83,0.7,0.5,89,12,0.8]}
 {"id":"sql/batch-writes","mode":"coding","score":85,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,92,7,0.8]}
-{"id":"sql/explain-before-optimizing","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,96,6,0.8]}
+{"id":"sql/explain-before-optimizing","mode":"coding","score":80,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,96,5,0.8]}
 {"id":"sql/composite-index-order","mode":"coding","score":72,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,90,2,0.8]}
 {"id":"sql/transactions-explicit","mode":"coding","score":88,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.4,1.0,90,9,0.8]}
 {"id":"sql/count-efficiently","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,80,8,0.8]}
@@ -10015,7 +10015,7 @@
 {"id":"terraform/no-secrets-in-tf","mode":"coding","score":82,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,105,6,0.8]}
 {"id":"terraform/refactor-with-moved","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,96,9,0.8]}
 {"id":"terraform/terraform-for-each-over-count","mode":"coding","score":77,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,91,4,0.8]}
-{"id":"terraform/terraform-policy-checks","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,82,10,0.8]}
+{"id":"terraform/terraform-policy-checks","mode":"coding","score":87,"action":"keep","model_review":{"verdict":"correct","confidence":"high"},"review_action":"keep","signals":[1.0,0.7,0.5,82,11,0.8]}
 {"id":"test-driven-development/overview","mode":"coding","score":89,"action":"keep","model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[1.0,1.0,0.5,211,16,0.6]}
 {"id":"test-driven-development/red-green-refactor","mode":"coding","score":64,"action":"keep","flags":["descriptive"],"model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[0.0,1.0,0.5,207,21,0.6]}
 {"id":"test-driven-development/red-write-failing-test","mode":"coding","score":94,"action":"keep","model_review":{"verdict":"correct","confidence":"medium"},"review_action":"keep","signals":[1.0,1.0,1.0,303,11,0.6]}

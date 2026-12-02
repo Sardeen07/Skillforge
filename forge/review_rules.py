@@ -3,6 +3,7 @@
 
     python3 forge/review_rules.py select WORKDIR [--sample 200] [--seed 20261202]
     python3 forge/review_rules.py merge WORKDIR          # -> forge/curation/review/
+    python3 forge/review_rules.py apply --approved-by "..." [--fixed-in-place ID ...]
 
 Selection, in tiers (a rule is counted in the first tier that holds it):
   1 coding     every rule of the default mode
@@ -185,6 +186,56 @@ def merge(workdir, reviewer):
     return got, missing, problems
 
 
+DECISIONS = OUT / 'decisions.json'
+DEMOTE_VAGUE = 0.5
+
+
+def apply(approved_by, fixed_in_place, on):
+    """Turn merged verdicts into runtime decisions (written to decisions.json and read by
+    forge/rule_quality.py when it builds plugin/library/quality.json):
+
+      harmful (any mode, any confidence)             exclude
+      wrong outside coding, high/medium confidence   exclude (misinformation is worse than nothing)
+      wrong outside coding, low confidence           demote
+      wrong/outdated with a proposed fix, imported   erratum: the fix is appended to the delivered text
+      wrong/outdated fixed in the source by hand     fixed-in-place (no runtime effect)
+      vague                                          demote x0.5
+
+    Nothing is deleted. Each decision keeps the verdict, confidence and reason."""
+    rows = [json.loads(l) for l in (OUT / 'verdicts.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+    index = json.loads((LIB / 'index.json').read_text(encoding='utf-8'))
+    authored = {m['name'] for m in index['modules'] if (m.get('source') or {}).get('kind') == 'authored'}
+    fixed = set(fixed_in_place)
+    unknown = fixed - {r['id'] for r in rows}
+    if unknown:
+        sys.exit(f"--fixed-in-place names rules without a verdict: {', '.join(sorted(unknown))}")
+    out = {}
+    for r in rows:
+        v, conf, mod = r['verdict'], r['confidence'], r['id'].split('/', 1)[0]
+        base = dict(verdict=v, confidence=conf, reason=r.get('reason', ''))
+        if r['id'] in fixed:
+            out[r['id']] = dict(base, action='fixed-in-place')
+        elif v == 'harmful':
+            out[r['id']] = dict(base, action='exclude')
+        elif v in ('wrong', 'outdated') and r.get('fix') and (mod not in authored or r['mode'] != 'coding'):
+            if v == 'wrong' and r['mode'] != 'coding' and conf in ('high', 'medium'):
+                out[r['id']] = dict(base, action='exclude')
+            else:
+                out[r['id']] = dict(base, action='erratum', erratum=r['fix'])
+        elif v == 'wrong' and r['mode'] != 'coding':
+            out[r['id']] = dict(base, action='exclude' if conf in ('high', 'medium') else 'demote', factor=DEMOTE_VAGUE)
+        elif v == 'vague':
+            out[r['id']] = dict(base, action='demote', factor=DEMOTE_VAGUE)
+        elif v in ('wrong', 'outdated'):
+            out[r['id']] = dict(base, action='review')  # authored coding rule with no fix applied yet
+    data = dict(about='Decisions applied from the targeted model review (forge/review_rules.py apply). '
+                      'forge/rule_quality.py folds them into plugin/library/quality.json. Nothing is deleted.',
+                approved_by=approved_by, applied_on=on, decisions=dict(sorted(out.items())))
+    DECISIONS.write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    print(dict(Counter(d['action'] for d in out.values())))
+    return data
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -192,8 +243,13 @@ def main():
     s.add_argument('--seed', type=int, default=20261202)
     m = sub.add_parser('merge'); m.add_argument('workdir')
     m.add_argument('--reviewer', default='Claude Opus 5.5 (model review)')
+    p = sub.add_parser('apply'); p.add_argument('--approved-by', required=True)
+    p.add_argument('--fixed-in-place', nargs='*', default=[])
+    p.add_argument('--on', default=str(date.today()))
     a = ap.parse_args()
-    if a.cmd == 'select':
+    if a.cmd == 'apply':
+        apply(a.approved_by, a.fixed_in_place, a.on)
+    elif a.cmd == 'select':
         select(a.workdir, a.sample, a.seed)
     else:
         merge(a.workdir, a.reviewer)

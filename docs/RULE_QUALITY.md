@@ -116,4 +116,19 @@ the human `reviewed` flag, and it changes nothing the runtime delivers until som
   reviewers not to warn the user about cost, inside a skill that tells the agent to read every
   source file in full. The injection patterns did not catch it.
 
-Proposed fixes are in `verdicts.jsonl` (`fix`). None has been applied.
+### Applied (approved 2026-12-02)
+
+`forge/review_rules.py apply` turned the verdicts into `forge/curation/review/decisions.json`,
+which `forge/rule_quality.py --write` folds into the runtime file. No rule file was deleted.
+
+| Decision | Rules | Effect |
+|---|---:|---|
+| fixed in place | 6 | authored coding rules corrected in their `RULES.md` (JavaScript lint rule, three Next.js 16 changes, Python free threading, Spring 6 proxies) |
+| erratum | 31 | imported rules keep their original wording; a "SkillForge correction" with the fix is appended when delivered (16 coding, 15 community) |
+| exclude | 41 | never delivered: the 2 harmful rules and every rule judged wrong outside coding with medium or high confidence |
+| demote x0.5 | 160 | vague rules and low-confidence wrong ones rank lower but can still be delivered |
+
+Effect on retrieval (development sets, 2,400-token budget): coding sets and the held-out set
+unchanged (dev precision 68.4% -> 68.1%); `modes.jsonl` recall 91.3% -> 84.8%, because three
+of its labels named rules the review rejected (`learn-codebase/note-for-reviewers`, a vague
+editorial overview, a wrong PostgreSQL review section). The labels were not changed.

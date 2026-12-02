@@ -65,5 +65,45 @@ class RuntimeUnaffected(unittest.TestCase):
         self.assertEqual(set(rule_quality.REVIEW_ACTION), set(review_rules.VERDICTS))
 
 
+
+class AppliedDecisions(unittest.TestCase):
+    """The approved review as the runtime sees it (plugin/library/quality.json)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.q = json.loads((ROOT / 'plugin/library/quality.json').read_text(encoding='utf-8'))
+        cls.d = json.loads((ROOT / 'forge/curation/review/decisions.json').read_text(encoding='utf-8'))
+
+    def test_decisions_record_the_approval(self):
+        self.assertIn('Yes, apply them', self.d['approved_by'])
+        self.assertEqual(self.q['review']['applied_on'], self.d['applied_on'])
+
+    def test_harmful_rules_are_excluded(self):
+        for rid in ('anti-ui-slop/uizze-reference-policy#overview', 'learn-codebase/note-for-reviewers'):
+            self.assertIn(rid, self.q['exclude'])
+
+    def test_errata_only_for_rules_whose_text_was_not_fixed(self):
+        fixed = {k for k, v in self.d['decisions'].items() if v['action'] == 'fixed-in-place'}
+        self.assertEqual(len(fixed), 6)
+        self.assertFalse(fixed & set(self.q['errata']))
+        self.assertIn('systematic-debugging/phase-1-root-cause-investigation', self.q['errata'])
+
+    def test_correction_is_appended_to_delivered_text(self):
+        sys.path.insert(0, str(ROOT / 'plugin/skills/skillforge/scripts'))
+        from delivery import get_rules  # noqa: E402
+        index = json.loads((ROOT / 'plugin/library/index.json').read_text(encoding='utf-8'))
+        text, missing = get_rules(index, ROOT / 'plugin/library', 'coding',
+                                  ['systematic-debugging/phase-1-root-cause-investigation'])
+        self.assertEqual(missing, [])
+        self.assertIn('**SkillForge correction (', text)
+        self.assertLess(text.index('${IDENTITY:+SET}${IDENTITY:-UNSET}'), text.index('SkillForge correction'),
+                        'the original wording is kept and the correction follows it')
+
+    def test_authored_fix_is_in_the_source(self):
+        text = (ROOT / 'plugin/library/modules/python/RULES.md').read_text(encoding='utf-8')
+        self.assertIn('officially supported but optional since 3.14', text)
+        self.assertNotIn('Free-threaded 3.13 builds are experimental; do not assume them.', text)
+
+
 if __name__ == '__main__':
     unittest.main()

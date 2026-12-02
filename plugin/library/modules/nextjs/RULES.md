@@ -27,7 +27,7 @@ tags: nextjs, caching, fetch, revalidate, dynamic, stale data, isr, cache
 keywords: page shows stale data, data never updates
 refs: https://nextjs.org/docs/app/building-your-application/caching
 
-Next.js caching defaults changed between versions (in 15, `fetch` and GET route handlers are not cached by default). Declare intent per request: `fetch(url, { cache: 'force-cache' })` or `{ next: { revalidate: 60, tags: ['products'] } }` for cacheable data, `cache: 'no-store'` for per-user data, and call `revalidateTag`/`revalidatePath` after mutations.
+Next.js caching defaults changed between versions (in 15, `fetch` and GET route handlers are not cached by default). Declare intent per request: `fetch(url, { cache: 'force-cache' })` or `{ next: { revalidate: 60, tags: ['products'] } }` for cacheable data, `cache: 'no-store'` for per-user data, and call `revalidateTag`/`revalidatePath` after mutations. On Next.js 16 with Cache Components, prefer `'use cache'` with `cacheLife`/`cacheTag`; after a mutation call `updateTag(tag)` for read-your-writes or `revalidateTag(tag, 'max')` (the one-argument form is deprecated).
 
 ## no-secrets-in-client: Keep secrets out of NEXT_PUBLIC_ variables and client components
 tags: nextjs, environment variables, secrets, next_public, security, api key, server only
@@ -48,7 +48,7 @@ tags: nextjs, next image, next font, lcp, cls, images, fonts, web vitals
 keywords: layout shift, large images, font flash
 refs: https://nextjs.org/docs/app/building-your-application/optimizing/images
 
-`next/image` serves resized, modern-format images with lazy loading and reserved dimensions (no layout shift); set `priority` on the LCP image and `sizes` for responsive images. `next/font` self-hosts fonts with no layout shift and no request to Google at runtime.
+`next/image` serves resized, modern-format images with lazy loading and reserved dimensions (no layout shift); mark the LCP image with `preload` on Next.js 16+ (`priority` on 15 and earlier, now deprecated) and set `sizes` for responsive images. `next/font` self-hosts fonts with no layout shift and no request to Google at runtime.
 
 ## route-handler-validation: Validate input and return proper status codes in Route Handlers
 tags: nextjs, route handlers, api routes, validation, status codes, zod, rest
@@ -62,7 +62,7 @@ tags: nextjs, middleware, edge, authentication, performance, redirects, security
 keywords: middleware bypass, slow every request
 refs: https://nextjs.org/docs/app/building-your-application/routing/middleware
 
-Middleware runs on every matched request, so keep it to cheap checks (cookie presence, redirects, headers) and narrow it with `matcher`. Do not treat it as the only authorization layer: re-check authorization in the server code that reads or writes data (a 2025 advisory allowed middleware to be bypassed via a crafted header).
+Middleware (renamed Proxy in Next.js 16: `proxy.ts` instead of `middleware.ts`) runs on every matched request, so keep it to cheap checks (cookie presence, redirects, headers) and narrow it with `matcher`. Do not treat it as the only authorization layer: re-check authorization in the server code that reads or writes data (CVE-2025-29927 allowed middleware to be bypassed via a crafted header).
 
 ## loading-and-error-boundaries: Add loading.tsx and error.tsx per route segment
 tags: nextjs, loading, error boundary, error tsx, not found, suspense, ux

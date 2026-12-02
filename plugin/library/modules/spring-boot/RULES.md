@@ -13,7 +13,7 @@ tags: spring, transactional, proxy, self invocation, rollback, checked exception
 keywords: transaction not rolled back, self call
 refs: https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html
 
-`@Transactional` works through a proxy: calls from another method of the same bean (self-invocation) and non-public methods bypass it. By default it rolls back only on unchecked exceptions; add `rollbackFor = Exception.class` when checked exceptions must roll back. Put transactions on the service layer, and keep remote calls outside them.
+`@Transactional` works through a proxy: calls from another method of the same bean (self-invocation) bypass it, and private methods are never transactional. With interface-based (JDK) proxies only public interface methods apply; since Spring 6.0, class-based (CGLIB) proxies also honor protected and package-private methods. By default it rolls back only on unchecked exceptions; add `rollbackFor = Exception.class` when checked exceptions must roll back. Put transactions on the service layer, and keep remote calls outside them.
 
 ## jpa-n-plus-one: Fetch associations explicitly; avoid lazy loading in loops
 tags: spring, jpa, hibernate, n+1, fetch join, entitygraph, lazy loading, performance

@@ -161,7 +161,7 @@ tags: python, gil, threading, multiprocessing, concurrency, cpu bound, io bound
 keywords: threads not faster, ProcessPoolExecutor, free threading
 refs: https://docs.python.org/3/library/concurrent.futures.html
 
-In standard CPython the GIL lets only one thread execute Python bytecode at a time: threads help I/O-bound work but not pure-Python CPU work. Use `ProcessPoolExecutor` (or vectorized libraries such as NumPy, which release the GIL) for CPU-bound work, and threads or asyncio for I/O. Free-threaded 3.13 builds are experimental; do not assume them.
+In standard CPython the GIL lets only one thread execute Python bytecode at a time: threads help I/O-bound work but not pure-Python CPU work. Use `ProcessPoolExecutor` (or vectorized libraries such as NumPy, which release the GIL) for CPU-bound work, and threads or asyncio for I/O. Free-threaded builds (experimental in 3.13, officially supported but optional since 3.14) are not the default; do not assume one unless the project targets it.
 
 ## pathlib-and-encoding: Use pathlib and pass encoding explicitly when reading text
 tags: python, pathlib, encoding, utf-8, file io, windows, unicode decode error

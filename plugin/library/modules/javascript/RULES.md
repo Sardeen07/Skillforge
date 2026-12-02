@@ -20,7 +20,7 @@ tags: javascript, promise, async, await, unhandled rejection, error handling, fl
 keywords: forgot await, catch, fire and forget, process crashes
 refs: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#error_handling
 
-A promise that is neither awaited nor given a `.catch` loses its error; in Node.js an unhandled rejection terminates the process by default. Await every promise whose result or failure matters; for deliberate fire-and-forget, attach `.catch(err => log(err))`. Enable the `@typescript-eslint/no-floating-promises` or `no-async-promise-executor` lint rules.
+A promise that is neither awaited nor given a `.catch` loses its error; in Node.js an unhandled rejection terminates the process by default. Await every promise whose result or failure matters; for deliberate fire-and-forget, attach `.catch(err => log(err))`. Enable `@typescript-eslint/no-floating-promises` and `@typescript-eslint/no-misused-promises` to catch unhandled promises (`no-async-promise-executor` catches a different mistake: an `async` function passed to `new Promise`).
 
 ## promise-all-for-independent-work: Start independent async work together
 tags: javascript, promise all, async, await, parallel, waterfall, sequential, allSettled

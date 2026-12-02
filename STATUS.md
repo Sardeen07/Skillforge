@@ -97,8 +97,10 @@ Claude Opus 5.5 reviewed 1,499 rules: all 757 coding rules, the 405 the heuristi
 137 delivered on benchmark prompts, and a random sample of 200 of the rest. Coding: 734
 correct, 15 wrong (mostly broken code examples), 7 outdated. In the random sample, 20.6% of
 checkable rules had a problem (95% CI 14-29%). Two rules address the agent or reviewer and
-are proposed for exclusion. This is a model review, not human review, and no fix has been
-applied yet (docs/RULE_QUALITY.md, forge/curation/review/).
+were excluded. Approved and applied the same day: 6 authored coding rules corrected, 31
+imported rules get an appended correction, 41 excluded, 160 vague rules demoted. Coding and
+held-out retrieval unchanged; `modes.jsonl` recall 91.3% -> 84.8% because three labels named
+rejected rules. This is a model review, not human review (docs/RULE_QUALITY.md).
 
 ## Next feedback loop
 

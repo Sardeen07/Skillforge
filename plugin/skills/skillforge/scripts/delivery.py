@@ -323,7 +323,7 @@ def build_brief(index, root, mode, subtasks, stack=(), budget=None, emitted=(), 
             for r in members:
                 dep_of = rule['id'] if r is not rule else None
                 module = by_name[r['module']]
-                text = r.get('delivery', r['text'])
+                text = context.delivered_text(r) if context else r.get('delivery', r['text'])
                 e = entry(module, r['path'], text, score if r is rule else None, r['id'], dep_of)
                 audit.append(e)
                 group.append((e, block(module, r['path'], text, r, dep_of)))
@@ -435,7 +435,7 @@ def catalog_text(index, root, mode, fetch_command, module=None, budget=2400, sta
 
 def get_rules(index, root, mode, ids):
     """Full text of the named rules. Accepts module/id or an unambiguous id suffix."""
-    _, rules = library(index, Path(root), mode)
+    _, rules, context = library(index, Path(root), mode, with_context=True)
     by_id = {r['id']: r for r in rules}
     out, missing = [], []
     for want in ids:
@@ -447,5 +447,6 @@ def get_rules(index, root, mode, ids):
         if rule is None:
             missing.append(want)
             continue
-        out.append(f"## {rule['id']}: {rule['title']}\n\n{rule.get('delivery', rule['text']).strip()}\n")
+        text = context.delivered_text(rule) if context else rule.get('delivery', rule['text'])
+        out.append(f"## {rule['id']}: {rule['title']}\n\n{text.strip()}\n")
     return '\n'.join(out), missing

@@ -4,7 +4,7 @@ Generated 2026-12-02 by `forge/rule_quality.py` over 10,528 rules. Scores are he
 
 | Mode | Rules | Median score | keep | review | rewrite | merge | remove-candidate |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| coding | 757 | 83 | 754 | 2 | 1 | 0 | 0 |
+| coding | 757 | 83 | 752 | 4 | 1 | 0 | 0 |
 | community | 4,684 | 78 | 4,514 | 42 | 23 | 21 | 84 |
 | design | 4,082 | 66 | 3,904 | 89 | 19 | 69 | 1 |
 | founder | 849 | 69 | 794 | 47 | 3 | 1 | 4 |
@@ -33,8 +33,8 @@ Heuristic and model review agree on keep vs act for 1,215 of 1,499 reviewed rule
 | near-duplicate | 91 |
 | boilerplate | 56 |
 | oversized | 23 |
+| conflict-candidate | 4 |
 | risk | 4 |
-| conflict-candidate | 2 |
 | block | 1 |
 
 ## Kept out of briefs (text addressed to the agent)
@@ -45,14 +45,16 @@ Heuristic and model review agree on keep vs act for 1,215 of 1,499 reviewed rule
 
 - `design-coinbase/iteration-guide` vs `design-cohere/iteration-guide` on "document"
 - `design-dji/layout` vs `design-nerdwallet/layout` on "crop"
+- `distributed-systems/cache-aside-invalidation` vs `nextjs/fetch-caching-explicit` on "cach"
+- `nextjs/fetch-caching-explicit` vs `distributed-systems/cache-aside-invalidation` on "cach"
 
 ## Lowest-scoring rules per mode (first 10)
 
 **coding**
 
+- 44 `go/loop-variable-capture` review: descriptive
 - 45 `fastapi/dependencies-for-resources` rewrite: descriptive, generic
 - 46 `concurrency/async-vs-threads-choice` review: descriptive
-- 46 `go/loop-variable-capture` review: descriptive
 - 50 `performance-profiling/use-method-resources` keep: descriptive
 - 52 `concurrency/immutable-shared-data` keep: descriptive
 - 52 `mobile-architecture/crash-and-performance-monitoring` keep: descriptive
