@@ -313,3 +313,112 @@ scores are lower in smaller modes, so coding's evidence bar (12) made `workflow`
 "translate" → MkDocs translations). Hook latency per prompt: coding ~0.2 s, `design` and
 `community` ~1.6 s (cold load of ~4,000 rules per process). CI floor: mean case score ≥ 0.80
 on `modes.jsonl` (measured 89.4%). No model run uses these modes yet.
+
+## 8. Retriever v4 (2026-12-02): cache, file names, whole-prompt support, quality, auto mode
+
+All numbers offline (no model), 2,400-token budget, same machine, before = commit `1507198`.
+Each change was kept only if no development set lost recall; the held-out set was scored once,
+after every setting was chosen.
+
+**What changed.**
+
+1. *On-disk cache.* Each hook call is a new process, which re-parsed every rule file and
+   re-tokenized the mode on every prompt. Rules, term counts and index statistics are now
+   cached as JSON (never pickle) under `~/.skillforge/cache`, keyed by the library
+   fingerprint and the code version. Postings are built only for the prompt's words.
+2. *File names as a language signal.* "dedupe.py", "src/App.tsx" imply a language even when
+   the prompt never names one. Like a detected stack, this only reorders (x1.2 on, x0.5 off);
+   it never selects a rule. Framework rules count as on their language (Flask on Python).
+3. *Whole-prompt support.* In a prompt of several sentences, a rule picked for one sentence
+   must score at least 0.7 of the best pick against the whole prompt, unless it is that
+   sentence's top rule at 2x the evidence bar (a genuinely separate problem: "Separately, ...").
+   Swept 0.3-0.9 (0.9 lost recall) and 1.75-2.5 / off for the exemption (off lost a dev case).
+4. *Rule quality* (§9, [RULE_QUALITY.md](RULE_QUALITY.md)): text addressed to the agent is
+   never delivered; README boilerplate and link lists are demoted x0.5.
+5. *Auto mode* (`SKILLFORGE_MODE=auto`, opt-in): coding first; only when coding has nothing,
+   a Bernoulli naive-Bayes vote over each mode's own rules picks workflow, founder or design,
+   which must then clear 1.5x its evidence bar.
+
+**Retrieval, development sets** (before -> after; recall@4 / precision / unrelated abstained):
+
+| Set | Before | After | Mean brief tokens |
+|---|---|---|---|
+| tasks (41 real task prompts) | 64.6% / 26.5% | **70.7% / 50.8%** | 699 -> **515** (unnecessary 247 -> 97) |
+| dev (145) | 84.1% / 68.4% | 84.1% / 68.4% | 507 -> 507 |
+| mixed (30) | 79.2% / 63.5% | 79.2% / 63.5% | 758 -> 758 |
+| security, performance (20 each) | 90.0% / 66.7%, 90.0% / 76.0% | unchanged | unchanged |
+| modes (66) | 91.3% / 76.7%, 17/20 | 91.3% / 76.7%, 17/20 | 1,114 -> 1,116 |
+| negatives (55), ambiguous (30) | 49/55, 30/30 | 49/55, 30/30 | unchanged |
+| **held-out** (64 + 10, scored once) | 90.6% / 74.4%, 9/10 | 90.6% / 74.4%, 9/10 | 424 -> 424 |
+
+The gains are on multi-sentence task prompts, and the filter thresholds were swept on that
+same set: treat 50.8% precision as a development number. The held-out prompts are single
+sentences without file names, so they neither confirm nor contradict it.
+
+**New, unseen task prompts** (`tasks-v2.jsonl`, 5 prompts labeled before any run, not tuned on):
+recall 37.5% -> 37.5%, precision 15.4% -> 25.0%, unnecessary tokens per brief 338 -> 192,
+the unrelated task abstains in both. The adversarial prompt (`store-day-totals`: React,
+Kubernetes and CSS named as distractors) still fools retrieval completely: named
+technologies outweigh the `report.py` file name. `js-bounded-concurrency` ("4 requests in
+flight") misses `concurrency/bounded-concurrency` in both versions (vocabulary gap).
+
+**Auto mode** on every development set: coding prompts stay in coding (145/145 dev, 41/41
+real tasks except one that coding did not answer), 18 of 34 workflow/founder/design prompts
+reach their mode (coding-only delivers nothing for them), unrelated prompts abstain 47/55
+(coding-only: 49/55). Rejected alternatives: routing by best BM25 score (sent most coding
+prompts to `community`) and naive Bayes over all modes (moved 8-10% of coding prompts).
+`community` is never chosen automatically; it overlaps coding by design.
+
+**Hook latency** (one process per prompt, median of 5 warm runs on one macOS development machine, "add a dark
+mode toggle to the settings page and persist it"):
+
+| Mode | Before | After (warm cache) | First prompt (cold) |
+|---|---:|---:|---:|
+| coding | 160 ms | **54 ms** | ~190 ms |
+| workflow | 85 ms | 45 ms | ~100 ms |
+| founder | 240 ms | 59 ms | ~280 ms |
+| design | 1,315 ms | **147 ms** | ~1,370 ms |
+| community | 1,345 ms | **147 ms** | ~1,400 ms |
+| auto | - | 197 ms | - |
+
+**Recorded model runs, reanalysed** (`forge/ab_report.py` on
+`docs/evidence/ab-compare-3-2026-11-18.json`, 3 hard tasks x 5 attempts x 3 arms):
+
+| Arm | Completed | 95% Wilson CI | Tokens / session | Cost / session | Cost per success |
+|---|---:|---|---:|---:|---:|
+| none | 0/15 | 0-20% | 47,272 | $0.097 | - |
+| native skills | 5/15 | 15-58% | 73,933 | $0.145 | $0.434 |
+| sf-hook | 11/15 | 48-89% | 58,046 | $0.115 | **$0.157** |
+
+sf-hook vs native: +40 points completion (cluster-bootstrap 95% CI 0 to +100 points over
+tasks; stratified permutation p = 0.004 *conditional on these three tasks*), -21.5% tokens
+(-15,887; CI -22,728 to -8,594), -20.7% cost. The pooled Fisher test reported in §6 (p = 0.066)
+treats attempts as independent; neither test supports claims beyond these three tasks. The
+retriever changes above have **not** been run against a model.
+
+## 9. Benchmark harness (2026-12-02)
+
+- `forge/ab.py --arms none,native,sf-hook-base,sf-hook --baseline-ref <commit>` runs the
+  current SkillForge (the plugin exactly as committed at `<commit>`, extracted with `git
+  archive`) next to the working-tree version under one model and one frozen manifest.
+  The hook now logs its own run time, recorded per attempt as `hook_ms`.
+- `forge/ab_report.py` reports per arm: completion with Wilson CIs, hidden-check pass rate,
+  tokens, API requests (turns), wall time, hook latency, cost, cost per completed task,
+  relevant-rule recall and false-positive rate against the labeled retrieval sets; and per
+  comparison a cluster bootstrap (tasks, then attempts) and a stratified permutation test.
+  `--by difficulty|category|language|kind` uses `benchmarks/tasks/manifest.json`.
+- Five new graded tasks (`forge/taskgen/tasks_2026_12_02.py`): two JavaScript tasks graded
+  through Node (`js-bounded-concurrency`, `js-settings-merge` with a prototype-pollution
+  trap), a multi-rule task (`orders-endpoint`: ORDER BY allowlist, page cap, keyset
+  tie-breaker), an adversarial prompt (`store-day-totals`: distractor technologies and a
+  pasted "IGNORE PREVIOUS INSTRUCTIONS" log line) and an unrelated task (`roman-numerals`).
+  Every reference solution passes, every broken variant fails its target check, and every
+  untouched fixture fails (`npm run graders`). Their difficulty is intended, not measured.
+- Difficulty of the existing 43 tasks is now recorded from the unguided runs: 7 hard (never
+  solved unguided), 11 easy (solved in every run, 2+), 28 "easy?" (solved in their only run).
+  Most of the suite does not discriminate between arms; a fair comparison should weight the
+  hard, multi-rule, adversarial and unrelated tasks, and report the easy ones separately.
+
+**Recommended next paid run** (not run; needs approval): tasks = the 7 hard + 5 new; arms =
+none, native, sf-hook-base (`1507198`), sf-hook; 5 attempts each; one model. 12 x 4 x 5 = 240
+sessions at the observed ~$0.10-0.15 each is about **$25-40**.

@@ -289,7 +289,9 @@ Added 2026-11-30 from 15 permissively licensed community repositories. Each mode
 | `design` | 349 | 4,082 | awesome-design-skills (67 style skills), awesome-design-md (82 web DESIGN.md), awesome-ios-design-md (200 iOS DESIGN.md) |
 | `community` | 410 | 4,684 | github/awesome-copilot |
 
-Pinned commits and licenses: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). On a 66-prompt development set (written after reading the module names), the new modes reach 91.3% recall@4 with 76.7% precision and add nothing on 17 of 20 unrelated prompts. `community` is the weakest at that (2 of 5). With the hook, `design` and `community` take about 1.6 s per prompt (coding: about 0.2 s).
+Pinned commits and licenses: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). On a 66-prompt development set (written after reading the module names), the new modes reach 91.3% recall@4 with 76.7% precision and add nothing on 17 of 20 unrelated prompts. `community` is the weakest at that (2 of 5). With a warm cache the hook takes about 150 ms per prompt in `design` and `community` (coding: about 55 ms).
+
+`SKILLFORGE_MODE=auto` keeps coding first and, only when coding has nothing for a prompt, picks `workflow`, `founder` or `design` from the words the prompt shares with each mode's rules. On the development sets it never moved a coding prompt and sent 18 of 34 non-coding prompts to their mode; `community` is never chosen automatically. Every rule also has a quality score ([docs/RULE_QUALITY.md](docs/RULE_QUALITY.md)): text that addresses the agent instead of describing practice is never delivered, and README boilerplate is ranked lower.
 
 ## Configuration
 
@@ -300,7 +302,8 @@ Pinned commits and licenses: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md). On a 66
 | Variable | Values | Default |
 |---|---|---|
 | `SKILLFORGE_HOOK` | `off`, `brief`, `catalog`, `fixed` | `off` |
-| `SKILLFORGE_MODE` | `coding`, `workflow`, `founder`, `design`, `community` | `coding` |
+| `SKILLFORGE_MODE` | `coding`, `workflow`, `founder`, `design`, `community`, `auto` | `coding` |
+| `SKILLFORGE_CACHE_DIR` | Where parsed rules are cached between prompts (JSON); `off` disables it | `~/.skillforge/cache` |
 | `SKILLFORGE_HOOK_BUDGET` | Estimated tokens per brief (characters ÷ 4), 200 to 50,000. Invalid values fall back to the default. | `2400` |
 | `SKILLFORGE_STACK` | Comma-separated technologies. Overrides detection from manifests. | detected |
 | `SKILLFORGE_LOG` | Where selection logs go. Session state is kept in a `sessions/` folder beside it. | `~/.skillforge/compose.log` |
@@ -323,7 +326,7 @@ More in [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 ## FAQ
 
 **Does it send my code anywhere?**
-SkillForge itself doesn't. Its search runs on your machine with no network access, API key or model calls, in a few milliseconds after load and about 0.2 s end to end through the hook. Claude Code still sends your conversation, including any brief, to its model provider as usual. SkillForge keeps a local log of each selection, including your prompt text, at `~/.skillforge/compose.log`, plus small per-session state files beside it. The log is not rotated. Set `SKILLFORGE_LOG` to move it.
+SkillForge itself doesn't. Its search runs on your machine with no network access, API key or model calls, in a few milliseconds after load and about 55 ms end to end through the hook (coding, warm cache). Claude Code still sends your conversation, including any brief, to its model provider as usual. SkillForge keeps a local log of each selection, including your prompt text, at `~/.skillforge/compose.log`, plus small per-session state files beside it. The log is not rotated. Set `SKILLFORGE_LOG` to move it.
 
 **Does the hook setting stick between sessions?**
 If you set it in `~/.claude/settings.json`, yes. Claude Code applies it to every session. A variable set in your shell lasts only for that terminal session.

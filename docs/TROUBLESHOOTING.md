@@ -21,9 +21,19 @@ install Python from python.org or use `py -3`.
 
 **I want founder, design or workflow guidance, not coding rules.** Set
 `SKILLFORGE_MODE` to `workflow`, `founder`, `design` or `community` (one mode per session),
-or run `compose.py --mode <mode>`. An unknown mode is logged as an error and nothing is
-injected. `design` and `community` hold ~4,000 rules each, so the hook takes ~1.6 s per
-prompt in those modes.
+or run `compose.py --mode <mode>`. `auto` keeps coding first and falls back to workflow,
+founder or design when coding has nothing; the log's `routing` field shows why. An unknown
+mode is logged as an error and nothing is injected. `design` and `community` hold ~4,000 rules
+each: the first prompt parses them (~1.4 s), later prompts read the cache (~150 ms).
+
+**Stale or broken cache.** Parsed rules are cached as JSON in `~/.skillforge/cache`
+(`SKILLFORGE_CACHE_DIR`), keyed by the library files and the retrieval code, so edits rebuild
+it automatically. A corrupt file is ignored and rebuilt. Set `SKILLFORGE_CACHE_DIR=off` to
+disable it, or delete the folder.
+
+**A rule I expected never appears.** Check `plugin/library/quality.json`: rules under
+`exclude` (text addressed to the agent) are never delivered, and rules under `demote` rank
+lower. `forge/curation/quality/rules.jsonl` says why.
 
 **The wrong technology's rules appear.** Set `SKILLFORGE_STACK=postgres,react` (canonical
 names from `plugin/library/technologies.json`) to override manifest detection, or name the

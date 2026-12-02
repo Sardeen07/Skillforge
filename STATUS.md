@@ -1,6 +1,6 @@
 # Status
 
-Last updated 2026-11-30. Detailed results: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Release
+Last updated 2026-12-02. Detailed results: [docs/BENCHMARKS.md](docs/BENCHMARKS.md). Release
 record: [docs/RELEASE_REPORT.md](docs/RELEASE_REPORT.md). Earlier handoffs: [docs/history/](docs/history/).
 
 ## Where things stand
@@ -67,6 +67,29 @@ modules, 10,528 rules in total. The 9,771 new rules are **unreviewed imports** t
 the scanner. Coding retrieval and the held-out set are unchanged; the new modes reach 91.3%
 recall@4 on a 66-prompt development set. Select one with `SKILLFORGE_MODE` or
 `compose.py --mode`. Details: docs/BENCHMARKS.md §7.
+
+## Retriever v4 (2026-12-02)
+
+Offline only; not yet run against a model. Details: docs/BENCHMARKS.md §8-9.
+
+- **Hook latency** cut by an on-disk JSON cache of parsed rules and index statistics:
+  coding 160 -> 54 ms per prompt, design and community ~1.3 s -> 147 ms (warm).
+- **Real task prompts:** precision 26.5% -> 50.8%, recall 64.6% -> 70.7%, mean brief 699 -> 515
+  estimated tokens (whole-prompt support filter plus file names such as `report.py` as a
+  language signal). Every other development set and the held-out set are unchanged. The
+  filter was tuned on that same set; on 5 new, untuned task prompts precision rose 15.4% ->
+  25.0% with recall unchanged (37.5%).
+- **Rule quality:** every rule scored (`forge/rule_quality.py`, report in
+  `forge/curation/quality/`). 1 rule is kept out of briefs for text addressed to the agent,
+  88 boilerplate or link-list sections are demoted, 91 near-duplicates, 48 rewrite and 180
+  review candidates are listed. Nothing was deleted.
+- **Auto mode** (`SKILLFORGE_MODE=auto`, opt-in): coding first, then workflow, founder or
+  design only when coding has nothing. Coding prompts stay in coding; 18 of 34 non-coding
+  development prompts reach their mode.
+- **Harness:** a `sf-hook-base` arm (the plugin at a pinned commit) for current-vs-improved
+  runs, `forge/ab_report.py` (Wilson CIs, cluster bootstrap, stratified permutation, cost per
+  success, retrieval recall and false positives), a task manifest with measured difficulty,
+  and 5 new graded tasks (2 JavaScript, multi-rule, adversarial, unrelated).
 
 ## Next feedback loop
 

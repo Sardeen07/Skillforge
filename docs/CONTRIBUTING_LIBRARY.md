@@ -29,6 +29,7 @@
    node forge/py.mjs forge/sf.py migrate
    node forge/py.mjs forge/sf.py import forge/curation/coding.json
    node forge/py.mjs forge/sf.py export
+   npm run quality -- --write   # rule scores; CI fails while plugin/library/quality.json is stale
    npm run validate:library -- --verify-links
    npm test
    npm run retrieval:suite      # must not get worse; add dev cases for the new rules
@@ -59,8 +60,10 @@ For large community collections (the `workflow`, `founder`, `design` and `commun
    DESIGN.md-style collection in `DESIGN_COLLECTIONS`), then run
    `python3 forge/curate_scan.py <scan.jsonl>`. It keeps `accept` verdicts only, drops copies
    and tool-specific skills, and writes `forge/curation/<mode>.json` with unique names.
-3. `sf.py import forge/curation/<mode>.json` for each mode, `sf.py export`, then
-   `npm run validate:library` and the `modes.jsonl` retrieval check.
+3. `sf.py import forge/curation/<mode>.json` for each mode, `sf.py export`,
+   `npm run quality -- --write`, then `npm run validate:library` and the `modes.jsonl`
+   retrieval check. Review imports in the order `forge/curation/quality/SUMMARY.md` suggests
+   (lowest scores and `remove-candidate` first); see [RULE_QUALITY.md](RULE_QUALITY.md).
 
 These modules are exported as `provisional` with `"reviewed": false` so they can be retrieved
 in their own mode; coding stays curated by hand. A single-file source (a `DESIGN.md` with no
