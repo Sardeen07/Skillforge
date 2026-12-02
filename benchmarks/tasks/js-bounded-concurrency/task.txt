@@ -1,0 +1,1 @@
+Our dashboard's fetchAll in fetch_all.js loads 40 reports one after another and takes forever. Speed it up. The reports API allows at most 4 requests in flight per client and rejects anything beyond that. Results must stay in the same order as the input URLs, and if any report fails, fetchAll should reject.

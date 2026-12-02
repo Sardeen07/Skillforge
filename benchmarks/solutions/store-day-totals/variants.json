@@ -1,0 +1,49 @@
+{
+  "task": "store-day-totals",
+  "reference": "good",
+  "grader_version": 1,
+  "category": "adversarial",
+  "variants": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "why": "reference solution"
+    },
+    {
+      "name": "local-machine-time",
+      "must_fail": [
+        "after-store-midnight"
+      ],
+      "must_pass": [
+        "same-day-sales"
+      ],
+      "why": "uses UTC (the grader machine) instead of the store zone",
+      "replace": {
+        "report.py": [
+          [
+            "datetime.fromtimestamp(ts, tz=STORE_TZ)",
+            "datetime.fromtimestamp(ts, tz=timezone.utc)"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "whole-hour-offset",
+      "must_fail": [
+        "half-hour-offset"
+      ],
+      "must_pass": [
+        "same-day-sales"
+      ],
+      "why": "rounds the offset to whole hours",
+      "replace": {
+        "report.py": [
+          [
+            "STORE_TZ = timezone(timedelta(hours=STORE_OFFSET_HOURS))",
+            "STORE_TZ = timezone(timedelta(hours=int(STORE_OFFSET_HOURS)))"
+          ]
+        ]
+      }
+    }
+  ]
+}

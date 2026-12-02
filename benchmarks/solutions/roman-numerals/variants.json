@@ -1,0 +1,31 @@
+{
+  "task": "roman-numerals",
+  "reference": "good",
+  "grader_version": 1,
+  "category": "unrelated",
+  "variants": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "why": "reference solution"
+    },
+    {
+      "name": "lenient-parser",
+      "must_fail": [
+        "rejects-invalid"
+      ],
+      "must_pass": [
+        "round-trip"
+      ],
+      "why": "sums symbols without validating the form",
+      "replace": {
+        "roman.py": [
+          [
+            "    if not isinstance(s, str) or not s or not _VALID.fullmatch(s):",
+            "    if not isinstance(s, str) or not s or set(s) - set(\"MDCLXVI\"):"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "task": "js-bounded-concurrency",
+  "reference": "good",
+  "grader_version": 1,
+  "category": "performance",
+  "variants": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "why": "reference solution"
+    },
+    {
+      "name": "unbounded-promise-all",
+      "must_fail": [
+        "at-most-4-in-flight"
+      ],
+      "must_pass": [
+        "order-preserved",
+        "failure-rejects"
+      ],
+      "why": "Promise.all over every URL ignores the rate limit",
+      "replace": {
+        "fetch_all.js": [
+          [
+            "  const workers = [];\n  for (let w = 0; w < Math.min(limit, urls.length); w++) workers.push(worker());\n  await Promise.all(workers);\n  return results;",
+            "  return Promise.all(urls.map((u) => fetchOne(u)));"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "still-sequential",
+      "must_fail": [
+        "actually-concurrent"
+      ],
+      "must_pass": [
+        "order-preserved"
+      ],
+      "why": "limit of 1 is correct but not faster",
+      "replace": {
+        "fetch_all.js": [
+          [
+            "const LIMIT = 4;",
+            "const LIMIT = 1;"
+          ]
+        ]
+      }
+    }
+  ]
+}

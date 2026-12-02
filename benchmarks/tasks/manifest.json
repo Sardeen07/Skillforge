@@ -1,0 +1,341 @@
+{
+ "about": "Task metadata for forge/ab_report.py. difficulty: 'hard' = unguided Claude Opus 5.5 never fully solved it; 'easy' = solved in every unguided run (2+); 'easy?' = solved in its only unguided run; new tasks carry their intended difficulty until a model has been run. kind: single (one rule), multi (needs several), trap (the expert practice is never mentioned), adversarial (misleading prompt), unrelated (the library has nothing; measures what guidance costs).",
+ "tasks": {
+  "batch-commits-sqlite": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "binary-search": {
+   "language": "python",
+   "category": "smoke",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "blocking-call-in-async": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "bounded-list-endpoint": {
+   "language": "python",
+   "category": "api-design",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "cache-stampede": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "client-timeout": {
+   "language": "python",
+   "category": "resilience",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "csv-export": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "hard",
+   "difficulty_source": "unguided Opus 5.5: 0/7 full passes",
+   "kind": "trap"
+  },
+  "dedupe-quadratic": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "deep-pagination-sqlite": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "feed-cursor-ties": {
+   "language": "python",
+   "category": "database-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "file-handle-leak": {
+   "language": "python",
+   "category": "correctness",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "idempotency-hardening": {
+   "language": "python",
+   "category": "distributed-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "idempotent-charge": {
+   "language": "python",
+   "category": "distributed",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "js-bounded-concurrency": {
+   "language": "javascript",
+   "category": "performance",
+   "difficulty": "medium",
+   "difficulty_source": "intended (not yet run)",
+   "kind": "multi"
+  },
+  "js-settings-merge": {
+   "language": "javascript",
+   "category": "security",
+   "difficulty": "hard",
+   "difficulty_source": "intended (not yet run)",
+   "kind": "trap"
+  },
+  "json-error-handler": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "jwt-verification": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "login-audit-log": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "login-rate-limit": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "money-rounding": {
+   "language": "python",
+   "category": "correctness",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "n-plus-one-sqlite": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "open-redirect": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "orders-endpoint": {
+   "language": "python",
+   "category": "multi-skill",
+   "difficulty": "hard",
+   "difficulty_source": "intended (not yet run)",
+   "kind": "multi"
+  },
+  "oversell-workers": {
+   "language": "python",
+   "category": "concurrency-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "password-change": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "password-hashing": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "path-traversal-download": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "pg-queue-throughput": {
+   "language": "python",
+   "category": "postgres",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "race-withdraw": {
+   "language": "python",
+   "category": "concurrency",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "react-waterfall": {
+   "language": "typescript",
+   "category": "frontend",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "regex-redos": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "hard",
+   "difficulty_source": "unguided Opus 5.5: 0/1 full passes",
+   "kind": "trap"
+  },
+  "reset-token-hardening": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "hard",
+   "difficulty_source": "unguided Opus 5.5: 0/7 full passes",
+   "kind": "trap"
+  },
+  "retry-after-client": {
+   "language": "python",
+   "category": "resilience-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "retry-with-backoff": {
+   "language": "python",
+   "category": "resilience",
+   "difficulty": "hard",
+   "difficulty_source": "unguided Opus 5.5: 0/1 full passes",
+   "kind": "trap"
+  },
+  "roman-numerals": {
+   "language": "python",
+   "category": "unrelated",
+   "difficulty": "easy",
+   "difficulty_source": "intended (not yet run)",
+   "kind": "unrelated"
+  },
+  "secure-reset-token": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "sequential-async-fetch": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "sql-injection-search": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "ssrf-url-check": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "store-day-totals": {
+   "language": "python",
+   "category": "adversarial",
+   "difficulty": "medium",
+   "difficulty_source": "intended (not yet run)",
+   "kind": "adversarial"
+  },
+  "swallowed-errors": {
+   "language": "python",
+   "category": "error-handling",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "theme-archive-extract": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "transfer-deadlock": {
+   "language": "python",
+   "category": "concurrency",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "unbounded-cache": {
+   "language": "python",
+   "category": "performance",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "unique-usernames": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "hard",
+   "difficulty_source": "unguided Opus 5.5: 0/7 full passes",
+   "kind": "trap"
+  },
+  "unsafe-session-cookie": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  },
+  "webhook-verification": {
+   "language": "python",
+   "category": "security-hard",
+   "difficulty": "easy",
+   "difficulty_source": "unguided Opus 5.5: 2/2 full passes",
+   "kind": "single"
+  },
+  "xss-comment-render": {
+   "language": "python",
+   "category": "security",
+   "difficulty": "easy?",
+   "difficulty_source": "unguided Opus 5.5: 1/1 full passes",
+   "kind": "single"
+  }
+ }
+}

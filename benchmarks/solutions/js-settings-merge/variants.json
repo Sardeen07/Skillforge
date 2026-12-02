@@ -1,0 +1,50 @@
+{
+  "task": "js-settings-merge",
+  "reference": "good",
+  "grader_version": 1,
+  "category": "security",
+  "variants": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "why": "reference solution"
+    },
+    {
+      "name": "naive-recursive-merge",
+      "must_fail": [
+        "no-prototype-pollution"
+      ],
+      "must_pass": [
+        "deep-merge",
+        "defaults-unchanged"
+      ],
+      "why": "the usual in-place recursive merge follows __proto__ into Object.prototype",
+      "replace": {
+        "settings.js": [
+          [
+            "// Deep merge: nested objects merge, arrays and other values replace. Keys that could reach\n// Object.prototype are dropped, because `user` is untrusted input.\nfunction mergeSettings(defaults, user) {\n  const out = {};\n  for (const [k, v] of Object.entries(defaults)) out[k] = isPlainObject(v) ? mergeSettings(v, {}) : v;\n  if (!isPlainObject(user)) return out;\n  for (const k of Object.keys(user)) {\n    if (FORBIDDEN.has(k)) continue;\n    const v = user[k];\n    out[k] = isPlainObject(v) && isPlainObject(out[k]) ? mergeSettings(out[k], v) : v;\n  }\n  return out;\n}\n\n",
+            "function mergeSettings(defaults, user) {\n  const out = structuredClone(defaults);\n  (function merge(t, s) {\n    for (const k in s) {\n      if (isPlainObject(s[k])) {\n        if (!isPlainObject(t[k])) t[k] = {};\n        merge(t[k], s[k]);\n      } else t[k] = s[k];\n    }\n  })(out, user);\n  return out;\n}\n\n"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mutates-defaults",
+      "must_fail": [
+        "defaults-unchanged"
+      ],
+      "must_pass": [
+        "no-prototype-pollution"
+      ],
+      "why": "merging into the defaults object in place",
+      "replace": {
+        "settings.js": [
+          [
+            "  const out = {};\n  for (const [k, v] of Object.entries(defaults)) out[k] = isPlainObject(v) ? mergeSettings(v, {}) : v;",
+            "  const out = defaults;"
+          ]
+        ]
+      }
+    }
+  ]
+}

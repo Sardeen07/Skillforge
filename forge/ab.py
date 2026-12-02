@@ -9,6 +9,8 @@ sf-hook:     a hook injects the brief on every prompt; no invocation needed
 sf-catalog:  a hook injects the one-line-per-rule catalog; Claude fetches rules by ID
 sf-expert:   the same hook injects rules a developer chose in advance for the task
              (benchmarks/expert/<task>.json): the ceiling for selection
+sf-hook-base: sf-hook, but with the plugin as it was at --baseline-ref (a git commit),
+             so the current and an improved SkillForge run side by side under one model
 
 --crowd DIR installs every skill folder in DIR (each with a SKILL.md) into every arm.
 Repeat it to combine crowds, e.g. unrelated distractors plus similar, competing skills.
@@ -52,9 +54,12 @@ ARMS = {'none': None, 'native': None,
         'sf-modules': {'SKILLFORGE_HOOK': 'off', 'SKILLFORGE_DELIVERY': 'modules'},
         'sf-hook': {'SKILLFORGE_HOOK': 'brief', 'SKILLFORGE_DELIVERY': 'rules'},
         'sf-catalog': {'SKILLFORGE_HOOK': 'catalog', 'SKILLFORGE_DELIVERY': 'rules'},
-        'sf-expert': {'SKILLFORGE_HOOK': 'fixed', 'SKILLFORGE_DELIVERY': 'rules'}}
+        'sf-expert': {'SKILLFORGE_HOOK': 'fixed', 'SKILLFORGE_DELIVERY': 'rules'},
+        'sf-hook-base': {'SKILLFORGE_HOOK': 'brief', 'SKILLFORGE_DELIVERY': 'rules'}}
 SWITCHES = ('SKILLFORGE_HOOK', 'SKILLFORGE_DELIVERY', 'SKILLFORGE_STACK', 'SKILLFORGE_ROUTING',
-            'SKILLFORGE_RULES', 'SKILLFORGE_HOOK_BUDGET')
+            'SKILLFORGE_RULES', 'SKILLFORGE_HOOK_BUDGET', 'SKILLFORGE_MODE', 'SKILLFORGE_SUPPORT',
+            'SKILLFORGE_STANDALONE', 'SKILLFORGE_FILE_SIGNAL', 'SKILLFORGE_MIN_SCORE', 'SKILLFORGE_CACHE_DIR')
+BASELINE_REF = None  # set from --baseline-ref; the commit the sf-hook-base arm installs
 EXPERT = ROOT / 'benchmarks/expert'
 HOOK = ROOT / 'plugin/skills/skillforge/scripts/hook.py'
 
@@ -176,6 +181,31 @@ def digest_tree(root):
     return h.hexdigest()
 
 
+def resolve_ref(ref):
+    out = subprocess.run(['git', 'rev-parse', '--verify', f'{ref}^{{commit}}'], cwd=ROOT,
+                         capture_output=True, text=True)
+    if out.returncode:
+        raise ValueError(f'--baseline-ref {ref!r} is not a commit: {out.stderr.strip()[:200]}')
+    return out.stdout.strip()
+
+
+def baseline_plugin(support, ref):
+    """The plugin directory exactly as committed at `ref`, extracted from git (no checkout)."""
+    import io, tarfile
+    dest = support / 'baseline'
+    data = subprocess.run(['git', 'archive', '--format=tar', ref, 'plugin'], cwd=ROOT,
+                          capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        for member in tar.getmembers():
+            if member.issym() or member.islnk() or member.name.startswith(('/', '..')) or '/../' in member.name:
+                raise ValueError(f'unexpected path in archive: {member.name}')
+        if hasattr(tarfile, 'data_filter'):
+            tar.extractall(dest, filter='data')  # refuses links, absolute paths and special files
+        else:
+            tar.extractall(dest)  # older Pythons; members were checked above
+    return dest / 'plugin'
+
+
 def native_plugin(support, mode='coding'):
     root = support / 'native-plugin'
     (root / '.claude-plugin').mkdir(parents=True)
@@ -235,8 +265,23 @@ def setup(arm, task_dir, dest, support, crowd=None):
         else: shutil.copy2(f, dest)
     extra = ['--plugin-dir', str(crowd_plugin(support, crowd))] if crowd else []
     if arm == 'native': return extra + ['--plugin-dir', str(native_plugin(support))]
+    if arm == 'sf-hook-base':
+        if not BASELINE_REF:
+            raise ValueError('the sf-hook-base arm needs --baseline-ref')
+        return extra + ['--plugin-dir', str(baseline_plugin(support, BASELINE_REF))]
     if ARMS[arm]: return extra + ['--plugin-dir', str(ROOT / 'plugin')]
     return extra
+
+
+def hook_latency(log_text):
+    """Per-prompt hook run times (ms) the hook logged; older plugins do not log them."""
+    out = []
+    for line in log_text.splitlines():
+        try: entry = json.loads(line)
+        except json.JSONDecodeError: continue
+        if entry.get('source') == 'hook' and isinstance(entry.get('elapsed_ms'), (int, float)):
+            out.append(entry['elapsed_ms'])
+    return out
 
 
 def hook_evidence(log_text):
@@ -392,11 +437,12 @@ def run_one(arm, task_dir, task, tools, timeout, dry, keep, model=None, crowd=No
         row['contamination'] = contamination(row['inventory'])
         log_text = log.read_text(encoding='utf-8') if log.exists() else ''
         row['hook_briefs'], row['catalogs'] = hook_evidence(log_text)
+        row['hook_ms'] = hook_latency(log_text)
         row['rule_fetches'] = rule_fetches(proc.stdout)
         row['brief'] = row['brief'] or bool(row['hook_briefs'] or row['catalogs'])
         delivered = delivered_rules(log_text)
         row['delivered_rules'] = [i for i, _ in delivered]
-        if ARMS[arm] and ARMS[arm]['SKILLFORGE_HOOK'] in ('brief', 'fixed'):
+        if ARMS[arm] and ARMS[arm]['SKILLFORGE_HOOK'] in ('brief', 'fixed') and arm != 'sf-hook-base':
             row['delivery_check'] = check_delivery(delivered, library_digests(),
                                                    expert_rules(task_dir) if arm == 'sf-expert' else None)
         if keep or save_to: (dest / 'compose.jsonl').write_text(log_text, encoding='utf-8')
@@ -472,6 +518,8 @@ def main():
     ap.add_argument('--isolation', choices=('config', 'flags'), default='config',
                     help='config: empty CLAUDE_CONFIG_DIR (needs a file or env credential); flags: your login, '
                          'with --setting-sources project,local --strict-mcp-config --no-session-persistence')
+    ap.add_argument('--baseline-ref', help='git commit whose plugin the sf-hook-base arm installs (e.g. the '
+                    'last release); recorded in every row')
     ap.add_argument('--freeze', help='manifest file: written on first use, then any change refuses the run')
     a = ap.parse_args()
     arms = [s.strip() for s in a.arms.split(',')]
@@ -489,6 +537,11 @@ def main():
                  '(billed per token), then rerun. Or pass --isolation flags to use your normal login\n'
                  'with user-level settings, plugins and MCP servers switched off.')
     if a.crowd and not all(Path(c).is_dir() for c in a.crowd): ap.error('--crowd must be a directory')
+    global BASELINE_REF
+    if 'sf-hook-base' in arms:
+        if not a.baseline_ref: ap.error('the sf-hook-base arm needs --baseline-ref <commit>')
+        try: BASELINE_REF = resolve_ref(a.baseline_ref)
+        except ValueError as exc: ap.error(str(exc))
     task_dirs = [Path(t).resolve() for t in (a.task or [str(ROOT / 'benchmarks/tasks/react-waterfall')])]
     if not a.dry_run:
         if not a.allow_static_grader and any(needs_postgres(t) for t in task_dirs) and not postgres_available():
@@ -500,11 +553,14 @@ def main():
                 ap.error(f"sf-expert selections not yet reviewed by a second developer: {', '.join(unreviewed)}. "
                          'Record the reviewer under "review" in benchmarks/expert/<task>.json.')
     if a.freeze:
-        changed = check_freeze(a.freeze, manifest(task_dirs, a.model, a.tools, a.crowd, a.isolation))
+        current = manifest(task_dirs, a.model, a.tools, a.crowd, a.isolation)
+        current['baseline_ref'] = BASELINE_REF
+        changed = check_freeze(a.freeze, current)
         if changed:
             ap.error(f"frozen conditions changed since {a.freeze}: {', '.join(changed)}. "
                      'Start a new manifest (and a new output file) for a new experiment.')
-    common = dict(plugin_sha256=digest_tree(ROOT / 'plugin'), seed=a.seed, model=a.model, tools=a.tools,
+    common = dict(plugin_sha256=digest_tree(ROOT / 'plugin'), baseline_ref=BASELINE_REF, seed=a.seed, model=a.model,
+                  tools=a.tools,
                   isolation=a.isolation,
                   crowd=a.crowd, crowd_sha256=[digest_tree(Path(c)) for c in a.crowd] if a.crowd else None,
                   runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())

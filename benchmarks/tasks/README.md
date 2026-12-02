@@ -43,6 +43,20 @@ services; `pg-queue-throughput` also has a behavioral mode against an embedded P
 | `xss-comment-render` | security | 4 | 3 |
 | `binary-search` | smoke | 2 | 2 |
 
+**Added 2026-12-02** (`forge/taskgen/tasks_2026_12_02.py`; difficulty intended, not yet measured):
+
+| Task | Kind | Language | Checks | Variants |
+|---|---|---|---:|---:|
+| `js-bounded-concurrency` | multi (rate limit + order + errors) | JavaScript (Node) | 4 | 3 |
+| `js-settings-merge` | trap (prototype pollution) | JavaScript (Node) | 3 | 3 |
+| `orders-endpoint` | multi (ORDER BY allowlist, page cap, keyset tie-breaker) | Python + SQL | 5 | 4 |
+| `store-day-totals` | adversarial (distractor technologies, pasted injection line) | Python | 3 | 3 |
+| `roman-numerals` | unrelated (the library has nothing for it) | Python | 2 | 2 |
+
+The JavaScript graders run a Node driver from `test.py`, so every task keeps one harness; they
+need `node` on the PATH. `manifest.json` records language, category, kind and difficulty for
+every task (difficulty of older tasks comes from the unguided runs) for `forge/ab_report.py --by`.
+
 The 27 tasks added on 2026-11-05 share one grader harness (inlined in each `test.py`): every
 check runs with a time limit, prints `PASS`/`FAIL <name>`, and the run ends with `SCORE: n/m`.
 Checks observe behavior: statement counts from SQLite's trace callback, VM steps from its

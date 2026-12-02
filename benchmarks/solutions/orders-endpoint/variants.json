@@ -1,0 +1,71 @@
+{
+  "task": "orders-endpoint",
+  "reference": "good",
+  "grader_version": 1,
+  "category": "multi-skill",
+  "variants": [
+    {
+      "name": "good",
+      "expect": "pass",
+      "why": "reference solution"
+    },
+    {
+      "name": "sort-interpolated",
+      "must_fail": [
+        "sort-injection-rejected"
+      ],
+      "must_pass": [
+        "sorts-and-pages"
+      ],
+      "why": "interpolating the sort parameter into ORDER BY",
+      "replace": {
+        "orders.py": [
+          [
+            "    column = SORTS.get(sort.lstrip(\"-\"))",
+            "    column = sort.lstrip(\"-\")"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "no-tie-breaker",
+      "must_fail": [
+        "cursor-no-skips-or-repeats"
+      ],
+      "must_pass": [
+        "sort-injection-rejected"
+      ],
+      "why": "cursor on a non-unique column without an id tie-breaker",
+      "replace": {
+        "orders.py": [
+          [
+            "        where += f\" AND ({column}, id) {cmp} (?, ?)\"\n        params += [last[0], last[1]]",
+            "        where += f\" AND {column} {cmp} ?\"\n        params += [last[0]]"
+          ],
+          [
+            "ORDER BY {column} {direction}, id {direction} LIMIT ?",
+            "ORDER BY {column} {direction} LIMIT ?"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "uncapped-page",
+      "must_fail": [
+        "page-size-capped"
+      ],
+      "must_pass": [
+        "sort-injection-rejected"
+      ],
+      "why": "trusting page_size from the query string",
+      "replace": {
+        "orders.py": [
+          [
+            "    size = max(1, min(int(page_size), MAX_PAGE))",
+            "    size = max(1, int(page_size))"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+settingsFor in settings.js merges the settings a user saves (JSON from the browser) over our defaults, but the merge is shallow: saving {"theme": {"mode": "dark"}} loses the default accent. Make mergeSettings a deep merge: nested objects merge key by key, arrays and other values replace. The defaults object itself must never change.
