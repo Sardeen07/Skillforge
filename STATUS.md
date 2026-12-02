@@ -91,6 +91,15 @@ Offline only; not yet run against a model. Details: docs/BENCHMARKS.md §8-9.
   success, retrieval recall and false positives), a task manifest with measured difficulty,
   and 5 new graded tasks (2 JavaScript, multi-rule, adversarial, unrelated).
 
+## Targeted rule review (2026-12-02)
+
+Claude Opus 5.5 reviewed 1,499 rules: all 757 coding rules, the 405 the heuristics flagged, the
+137 delivered on benchmark prompts, and a random sample of 200 of the rest. Coding: 734
+correct, 15 wrong (mostly broken code examples), 7 outdated. In the random sample, 20.6% of
+checkable rules had a problem (95% CI 14-29%). Two rules address the agent or reviewer and
+are proposed for exclusion. This is a model review, not human review, and no fix has been
+applied yet (docs/RULE_QUALITY.md, forge/curation/review/).
+
 ## Next feedback loop
 
 0. **Compare arms on the discriminating tasks.** The `none` arm solved all 30 original tasks

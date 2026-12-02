@@ -112,6 +112,24 @@ def conflict_candidates(rules_by_mode):
     return out
 
 
+REVIEWS = ROOT / 'forge/curation/review/verdicts.jsonl'
+# What a reviewer should do with a rule, given its model-review verdict (forge/review_rules.py).
+REVIEW_ACTION = {'correct': 'keep', 'not-checkable': 'keep', 'vague': 'remove-candidate',
+                 'outdated': 'rewrite', 'wrong': 'rewrite', 'harmful': 'remove-candidate'}
+
+
+def model_reviews():
+    """{rule id: verdict record} from the targeted review, if one has been merged."""
+    if not REVIEWS.exists():
+        return {}
+    out = {}
+    for line in REVIEWS.read_text(encoding='utf-8').splitlines():
+        if line.strip():
+            v = json.loads(line)
+            out[v['id']] = v
+    return out
+
+
 def evaluate(index, root=LIB):
     modules = {m['name']: m for m in index['modules']}
     rules = load_rules(index, root)
@@ -145,6 +163,14 @@ def evaluate(index, root=LIB):
                          duplicate_of=dup, conflicts=[{'rule': o, 'term': t} for o, t in con[:5]],
                          signals=res['signals'], source=src.get('repo') or src.get('kind') or 'unknown',
                          reviewed=bool(src.get('reviewed'))))
+    verdicts = model_reviews()
+    for row in rows:
+        v = verdicts.get(row['id'])
+        if v:
+            # Recorded next to the heuristic action, never instead of it: the runtime file is
+            # built from the heuristics, so a model review changes no brief until applied.
+            row['model_review'] = {k: v[k] for k in ('verdict', 'confidence') if k in v}
+            row['review_action'] = REVIEW_ACTION.get(v['verdict'])
     return rows
 
 
@@ -168,7 +194,7 @@ SIGNALS = ('instruct', 'concrete', 'rationale', 'size_tokens', 'distinctive_term
 def compact(row):
     """One report line: empty fields dropped, signals as a list in SIGNALS order."""
     out = {k: row[k] for k in ('id', 'mode', 'score', 'action')}
-    for k in ('flags', 'duplicate_of', 'conflicts'):
+    for k in ('flags', 'duplicate_of', 'conflicts', 'model_review', 'review_action'):
         if row.get(k):
             out[k] = row[k]
     out['signals'] = [row['signals'][k] for k in SIGNALS]
@@ -192,6 +218,14 @@ def summary(rows):
         lines.append(f"| {mode} | {len(g):,} | {med} | " + ' | '.join(
             f"{c.get(a, 0):,}" for a in ('keep', 'review', 'rewrite', 'merge', 'remove-candidate')) + ' |')
     flags = Counter(f.split(':')[0] if f.startswith(('block', 'risk')) else f for r in rows for f in r['flags'])
+    reviewed = [r for r in rows if r.get('model_review')]
+    if reviewed:
+        c = Counter(r['model_review']['verdict'] for r in reviewed)
+        lines += ['', f'## Model review ({len(reviewed):,} rules, forge/curation/review/)', '',
+                  '| Verdict | Rules |', '|---|---:|'] + [f'| {k} | {n:,} |' for k, n in c.most_common()]
+        agree = sum(1 for r in reviewed if (r['action'] == 'keep') == (r['review_action'] == 'keep'))
+        lines += ['', f'Heuristic and model review agree on keep vs act for {agree:,} of {len(reviewed):,} '
+                      'reviewed rules.']
     lines += ['', '## Flags', '', '| Flag | Rules |', '|---|---:|']
     lines += [f'| {f} | {n:,} |' for f, n in flags.most_common()]
     blocked = [r for r in rows if any(f.startswith('block:') for f in r['flags'])]

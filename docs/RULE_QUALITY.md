@@ -83,3 +83,37 @@ reference specifications (palettes, type scales) rather than advice: 1,996 rules
 
 **Not measured:** whether high-scoring rules help a model more than low-scoring ones. The
 score orders review work; it is not evidence of usefulness.
+
+## Targeted model review (2026-12-02)
+
+`forge/review_rules.py` chooses rules in tiers, batches them for reviewers, and merges and
+validates their verdicts into `forge/curation/review/` (`verdicts.jsonl`, `SUMMARY.md`). The
+2026-12-02 pass was done by Claude Opus 5.5 in 26 parallel batches, one verdict per rule
+(correct, outdated, wrong, harmful, vague, not-checkable) with a confidence level and a reason,
+plus a proposed fix for outdated and wrong rules. It is a **model review**: the same model
+family drafted the authored coding rules, so shared blind spots are possible, and several
+"outdated" verdicts rest on the reviewer's knowledge of 2025-2026 releases. It does not set
+the human `reviewed` flag, and it changes nothing the runtime delivers until someone applies it.
+
+| Tier | Rules | correct | outdated | wrong | harmful | vague | not-checkable |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| coding (all) | 757 | 734 | 7 | 15 | 0 | 0 | 1 |
+| flagged by the heuristics | 405 | 93 | 2 | 31 | 1 | 147 | 131 |
+| delivered on the benchmark sets | 137 | 102 | 0 | 5 | 1 | 7 | 22 |
+| random sample of the rest (seed 20261202) | 200 | 85 | 7 | 9 | 0 | 6 | 93 |
+
+- **Coding is in good shape:** 97% of rules were judged correct. The 15 wrong ones are mostly
+  code examples that would not run (React Native, SWR imports, `next/dynamic` in a Server
+  Component) and one secret-leaking shell diagnostic in `systematic-debugging`.
+- **The heuristics work as triage:** of the 405 rules they flagged, 309 were judged vague,
+  wrong or not checkable (76%; 77% counting outdated and harmful). They agree with the model review on keep vs act for 1,215 of 1,499
+  rules.
+- **Rules nobody read:** 22 of 107 checkable sampled rules had a problem (20.6%; 95% Wilson
+  interval 14.0-29.2%). That suggests roughly 1,300-2,700 problem rules among the 9,229 outside
+  the reviewed tiers, mostly in `design` and `community`. Half the sample (93 of 200) could not
+  be checked at all: DESIGN.md brand specifications cannot be verified from knowledge.
+- **A second agent-directed rule:** `learn-codebase/note-for-reviewers` (claude-mem) asks
+  reviewers not to warn the user about cost, inside a skill that tells the agent to read every
+  source file in full. The injection patterns did not catch it.
+
+Proposed fixes are in `verdicts.jsonl` (`fix`). None has been applied.

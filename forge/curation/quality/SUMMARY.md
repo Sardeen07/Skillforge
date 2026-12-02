@@ -10,6 +10,19 @@ Generated 2026-12-02 by `forge/rule_quality.py` over 10,528 rules. Scores are he
 | founder | 849 | 69 | 794 | 47 | 3 | 1 | 4 |
 | workflow | 156 | 80 | 154 | 0 | 2 | 0 | 0 |
 
+## Model review (1,499 rules, forge/curation/review/)
+
+| Verdict | Rules |
+|---|---:|
+| correct | 1,014 |
+| not-checkable | 247 |
+| vague | 160 |
+| wrong | 60 |
+| outdated | 16 |
+| harmful | 2 |
+
+Heuristic and model review agree on keep vs act for 1,215 of 1,499 reviewed rules.
+
 ## Flags
 
 | Flag | Rules |
