@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'plugin/skills/skillforge/scripts'))
 from compose import compose
-from delivery import build_brief
+from delivery import build_brief, choose_mode
 from retrieval import load_rules, tokens
 
 
@@ -55,7 +55,7 @@ def ndcg(needs, delivered, k):
     return dcg / ideal if ideal else 0.0
 
 
-def evaluate(cases, index, stack=(), baseline=False, k=4, budget=None):
+def evaluate(cases, index, stack=(), baseline=False, k=4, budget=None, auto=False):
     library = load_rules(index, ROOT / 'plugin/library')
     requires = {r['id']: r['requires'] for r in library}
     size = {r['id']: tokens(r['text']) for r in library}
@@ -69,7 +69,8 @@ def evaluate(cases, index, stack=(), baseline=False, k=4, budget=None):
             relevant_n = unnecessary_n = wasted = 0
             supporting = []
         else:
-            _, _, log = build_brief(index, ROOT / 'plugin/library', c['mode'], [c['task']], stack=stack,
+            mode = choose_mode(index, ROOT / 'plugin/library', [c['task']], stack)[0] if auto else c['mode']
+            _, _, log = build_brief(index, ROOT / 'plugin/library', mode, [c['task']], stack=stack,
                                     budget=budget, split=True)
             units = [u for u in log['units'][1:] if u['result'] == 'delivered']
             ranked = [u['id'] for u in units if not u['required_by']]
@@ -90,7 +91,8 @@ def evaluate(cases, index, stack=(), baseline=False, k=4, budget=None):
         module_hit = bool(set(picked) & set(c['expect'])) if c['expect'] else not picked
         score = (1.0 if not picked else 0.0) if not c['expect'] else (
             float(module_hit) if baseline else recall(c.get('rules', []), rules))
-        rows.append(dict(task=c['task'], expected=c['expect'], needs=c.get('rules', []), picked=picked,
+        rows.append(dict(task=c['task'], expected=c['expect'], mode=c['mode'],
+                         routed=(mode if auto else c['mode']) if not baseline else None, needs=c.get('rules', []), picked=picked,
                          rules=rules, module_hit=module_hit, score=score, precision=precision,
                          precision_at_k=precision_k, ndcg_at_k=ndcg_k, retrieval_ms=elapsed_ms,
                          relevant=relevant_n, unnecessary=unnecessary_n, supporting=supporting,
@@ -134,6 +136,10 @@ def report(rows, a, name, heldout=False):
                   f"no guidance for {silent}/{len(positive)} prompts that needed some")
             ndcg_mean = sum(r['ndcg_at_k'] for r in positive) / len(positive)
             summary.update(precision=rel / max(rel + unn, 1), ndcg=ndcg_mean, silent=silent)
+    if positive and a.auto:
+        right = sum(r['routed'] == r['mode'] for r in positive)
+        print(f"auto mode: routed {right}/{len(positive)} prompts to their labeled mode")
+        summary.update(routed=right)
     if negative:
         abst = sum(r['score'] == 1 for r in negative)
         print(f"abstained {abst}/{len(negative)} cases that should get no rule")
@@ -168,6 +174,7 @@ def main():
     ap.add_argument('--stack', default='')
     ap.add_argument('--baseline', action='store_true')
     ap.add_argument('--k', type=int, default=4)
+    ap.add_argument('--auto', action='store_true', help='ignore each case\'s mode and let auto mode choose it')
     ap.add_argument('--budget', type=int, help='brief budget in estimated tokens (default: the mode budget)')
     ap.add_argument('--min', type=float, dest='floor', help='fail if any set\'s mean case score is below this')
     ap.add_argument('--json')
@@ -192,7 +199,7 @@ def main():
         bad = check_labels(cases, ids, modules, Path(f).name)
         if bad:
             sys.exit('invalid labels:\n' + '\n'.join(bad))
-        rows = evaluate(cases, index, stack, a.baseline, a.k, a.budget)
+        rows = evaluate(cases, index, stack, a.baseline, a.k, a.budget, a.auto)
         s = report(rows, a, Path(f).stem, heldout='heldout' in str(f))
         summaries.append(s)
         all_rows[Path(f).stem] = rows

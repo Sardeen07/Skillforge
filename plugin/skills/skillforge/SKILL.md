@@ -23,6 +23,8 @@ transaction held across a network call):
    reviews, scope control), `--mode founder` (pricing, fundraising, launch, growth),
    `--mode design` (style systems and DESIGN.md descriptions of known products) or
    `--mode community` (broad community skills). Those modes are unreviewed imports.
+   Unsure which applies? `--mode auto` keeps coding first and falls back to workflow,
+   founder or design only when coding has nothing.
 3. To read one rule named in a catalog: `compose.py --rule <module/name>` (repeatable).
    `compose.py --catalog` lists modules within the hook budget; `compose.py --catalog <module>`
    lists that module's rules. A step of a procedure arrives together

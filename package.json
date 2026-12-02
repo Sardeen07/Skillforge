@@ -14,7 +14,10 @@
     "retrieval:suite": "node forge/py.mjs forge/score_retrieval.py --suite --budget 2400",
     "retrieval:heldout": "node forge/py.mjs forge/score_retrieval.py --heldout --budget 2400",
     "sweep": "node forge/py.mjs forge/sweep_retrieval.py",
-    "cost": "node forge/py.mjs forge/context_cost.py"
+    "cost": "node forge/py.mjs forge/context_cost.py",
+    "quality": "node forge/py.mjs forge/rule_quality.py",
+    "quality:check": "node forge/py.mjs forge/rule_quality.py --check",
+    "ab:report": "node forge/py.mjs forge/ab_report.py"
   },
   "devDependencies": {
     "typescript": "^5.0.0",

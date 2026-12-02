@@ -8,9 +8,13 @@ import copy
 import fnmatch
 import hashlib
 import json
+import math
+import os
+from collections import Counter
 from pathlib import Path
 
-from retrieval import Context, Taxonomy, interleave, load_rules, rank, read_safe, split_prompt, tokens
+from retrieval import (MIN_SCORE, Context, Index, Taxonomy, interleave, load_rules, rank, read_safe, split_prompt,
+                       terms, tokens)
 
 NOTICE = ('\nApply guidance only where it fits the task; preserve required behavior. '
           'Examples are not complete application designs. '
@@ -37,21 +41,180 @@ def _fingerprint(index, root, mode):
     return h.hexdigest()
 
 
+MAX_CONTEXTS = 8  # loaded libraries kept per process (auto mode needs every mode at once)
+_CODE = None
+
+
+def _code_version():
+    """Digest of the code that turns library files into rules and term counts, so a cache
+    written by older code is never served to newer code."""
+    global _CODE
+    if _CODE is None:
+        here = Path(__file__).resolve().parent
+        h = hashlib.sha256()
+        for name in ('retrieval.py', 'delivery.py', 'quality.py'):
+            try:
+                h.update((here / name).read_bytes())
+            except OSError:
+                h.update(f'{name}:missing'.encode('utf-8'))
+        _CODE = h.hexdigest()
+    return _CODE
+
+
+def cache_dir():
+    """Where parsed libraries are cached between hook processes; None when disabled.
+    SKILLFORGE_CACHE_DIR=off disables it. Default: ~/.skillforge/cache."""
+    raw = os.environ.get('SKILLFORGE_CACHE_DIR', '').strip()
+    if raw.lower() in ('off', '0', 'none', 'false'):
+        return None
+    return Path(raw) if raw else Path.home() / '.skillforge' / 'cache'
+
+
+_RULE_KEYS = frozenset(('id', 'module', 'path', 'title', 'tags', 'text', 'body', 'keywords', 'refs', 'technologies',
+                        'versions', 'delivery', 'requires', 'conflicts', 'evidence', 'quality'))
+
+
+def _cache_read(path):
+    """(rules, docs, stats) from a cache file, or None if it is missing or malformed. The file is
+    JSON (never pickle), so a tampered cache can at worst change text, not run code."""
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        rules, docs, stats = data['rules'], data['docs'], data['stats']
+        if not (isinstance(rules, list) and isinstance(docs, list) and len(rules) == len(docs)
+                and isinstance(stats, dict) and len(stats.get('lengths', ())) == len(rules)
+                and len(stats.get('fields', ())) == len(rules) and isinstance(stats.get('df'), dict)):
+            return None
+        for r in rules:
+            if not isinstance(r, dict) or not set(r) <= _RULE_KEYS | {'_body', '_delivery'}:
+                return None
+            # Repeated strings are stored once: body and delivery default to the rule text.
+            r['body'] = r['text'] if r.pop('_body', False) else r['body']
+            r['delivery'] = r['text'] if r.pop('_delivery', False) else r.get('delivery', r['text'])
+        return rules, [Counter(d) for d in docs], stats
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
+def _cache_write(path, rules, docs, stats):
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        slim = []
+        for r in rules:
+            s = {k: v for k, v in r.items() if k in _RULE_KEYS}
+            if s.get('body') == s['text']:
+                s.pop('body'); s['_body'] = True
+            if s.get('delivery') == s['text']:
+                s.pop('delivery'); s['_delivery'] = True
+            slim.append(s)
+        tmp = path.with_name(f'{path.name}.{os.getpid()}.tmp')
+        tmp.write_text(json.dumps({'rules': slim, 'docs': [dict(d) for d in docs], 'stats': stats}, separators=(',', ':')),
+                       encoding='utf-8')
+        tmp.replace(path)
+        # One cache file per mode and library location: older versions are removed.
+        for old in path.parent.glob(path.name.rsplit('-', 1)[0] + '-*.json'):
+            if old != path:
+                old.unlink(missing_ok=True)
+    except OSError:
+        pass  # a read-only home directory only costs speed
+
+
+def _load(index, root, mode, key):
+    """Rules and their term counts, from the on-disk cache when it matches this library."""
+    folder = cache_dir()
+    where = hashlib.sha256(str(Path(root).resolve()).encode('utf-8')).hexdigest()[:12]
+    path = folder / f'{mode}-{where}-{key[:24]}.json' if folder else None
+    cached = _cache_read(path) if path and path.exists() else None
+    if cached:
+        return cached
+    rules = load_rules(index, root, mode)
+    docs = Index.term_counts(rules)
+    stats = Index.statistics(rules, docs)
+    if path and rules:
+        _cache_write(path, rules, docs, stats)
+    return rules, docs, stats
+
+
 def library(index, root, mode, with_context=False):
-    """(mode config, rules[, retrieval context]). Loaded rules and the BM25 index are
-    cached per process, keyed by the library fingerprint."""
+    """(mode config, rules[, retrieval context]). Loaded rules and their term counts are
+    cached in this process and on disk (cache_dir()), keyed by the library fingerprint and
+    the code version; each hook call is a new process, so the disk cache is what saves the
+    parse on every prompt."""
     cfg = index['modes'].get(mode)
     if cfg is None:
         raise ValueError(f"unknown mode: {mode!r}; available: {', '.join(index['modes'])}")
-    key = _fingerprint(index, root, mode)
+    key = hashlib.sha256((_fingerprint(index, root, mode) + _code_version()).encode('utf-8')).hexdigest()
     if key not in _CONTEXTS:
-        rules = load_rules(index, root, mode)
-        _CONTEXTS.clear()
-        _CONTEXTS[key] = (rules, Context(index, rules, root) if rules else None)
+        rules, docs, stats = _load(index, root, mode, key)
+        while len(_CONTEXTS) >= MAX_CONTEXTS:
+            _CONTEXTS.pop(next(iter(_CONTEXTS)))
+        _CONTEXTS[key] = (rules, Context(index, rules, root, docs=docs, stats=stats) if rules else None)
     rules, context = _CONTEXTS[key]
     if context is not None:
         context.min_score = cfg.get('min_score')
+        if context.excluded:
+            # Kept out of every brief, catalog and fetch; the files stay in the library.
+            rules = [r for r in rules if r['id'] not in context.excluded]
     return (cfg, rules, context) if with_context else (cfg, rules)
+
+
+AUTO_DEFAULT = 'coding'
+# Modes auto mode may fall back to. community is left out: it is a broad coding collection,
+# so its vocabulary overlaps coding's and routing to it was mostly wrong (BENCHMARKS.md §8).
+AUTO_FALLBACK = ('workflow', 'founder', 'design')
+# A fallback mode must clear this multiple of its own evidence bar. Swept 1-2 on the
+# development sets: 1.5 kept coding prompts in coding and abstained on 96/105 unrelated ones.
+AUTO_MARGIN = float(os.environ.get('SKILLFORGE_AUTO_MARGIN', '1.5'))
+
+
+def _mode_index(index, mode):
+    return dict(index, modules=[m for m in index['modules'] if m.get('mode') == mode])
+
+
+def strength(index, root, mode, subtasks, stack=(), split=True):
+    """The best ranked rule's score in a mode divided by that mode's evidence bar (0 when the
+    mode would deliver nothing). Ranking only; nothing is built."""
+    sub = _mode_index(index, mode)
+    _, rules, context = library(sub, Path(root), mode, with_context=True)
+    parts = [p for task in subtasks for p in (split_prompt(task) if split else [task])]
+    if not rules or not parts:
+        return 0.0
+    picks = interleave(rank(sub, None, parts, stack, context=context))
+    env = os.environ.get('SKILLFORGE_MIN_SCORE')
+    bar = float(env) if env else (context.min_score or MIN_SCORE)
+    return round(max((s for s, _ in picks if s is not None), default=0.0) / bar, 3)
+
+
+def mode_likelihoods(index, root, text, modes):
+    """{mode: log-likelihood of the prompt's words}, from the share of each mode's rules that
+    contain each word (Bernoulli naive Bayes over the library itself; no training data)."""
+    words = set(terms(text))
+    out = {}
+    for mode in modes:
+        _, rules, context = library(_mode_index(index, mode), Path(root), mode, with_context=True)
+        if not rules:
+            continue
+        df, n = context.idx.df, len(rules)
+        out[mode] = sum(math.log((df.get(w, 0) + 0.5) / (n + 1)) for w in words)
+    return out
+
+
+def choose_mode(index, root, subtasks, stack=(), split=True):
+    """(mode, details). Coding first: only when coding would deliver nothing does auto mode
+    consider the workflow, founder and design modes, choosing the one whose rules use the
+    prompt's words most and delivering from it only if its evidence is strong."""
+    default = AUTO_DEFAULT if AUTO_DEFAULT in index['modes'] else next(iter(index['modes']))
+    first = strength(index, root, default, subtasks, stack, split)
+    details = {'strengths': {default: first}}
+    if first >= 1:
+        return default, details
+    fallback = [m for m in AUTO_FALLBACK if m in index['modes'] and m != default]
+    likely = mode_likelihoods(index, root, ' '.join(subtasks), fallback)
+    if not likely:
+        return default, details
+    best = max(sorted(likely), key=likely.get)
+    details['likelihood_choice'] = best
+    details['strengths'][best] = strength(index, root, best, subtasks, stack, split)
+    return (best if details['strengths'][best] >= AUTO_MARGIN else default), details
 
 
 def closure(rule, by_id, active=()):

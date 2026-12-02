@@ -24,7 +24,7 @@ compaction or a resumed session it assumes earlier rules may be gone:
 The project stack is detected from the session's working directory unless
 SKILLFORGE_STACK is set. Every failure exits 0: a missing brief must never block a prompt.
 """
-import hashlib, json, os, re, sys
+import hashlib, json, os, re, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -104,6 +104,13 @@ def session_start(path, source):
         save(path, state)
 
 
+STARTED = time.perf_counter()
+
+
+def elapsed_ms():
+    return round((time.perf_counter() - STARTED) * 1000, 1)
+
+
 def handle(payload):
     event = payload.get("hook_event_name", "")
     path = session_file(payload.get("session_id"))
@@ -116,18 +123,26 @@ def handle(payload):
         return
     if not prompt.strip() or prompt.lstrip().startswith("/"):
         return
-    from delivery import build_brief, catalog_text
+    from delivery import build_brief, catalog_text, choose_mode
     index = json.loads((LIB / "index.json").read_text(encoding="utf-8"))
-    # Library mode (coding by default; workflow, founder, design and community are opt-in).
+    # Library mode (coding by default; workflow, founder, design and community are opt-in;
+    # auto keeps coding first and falls back to workflow, founder or design).
     lib_mode = os.environ.get("SKILLFORGE_MODE", "coding").strip() or "coding"
-    if lib_mode not in index["modes"]:
+    if lib_mode not in index["modes"] and lib_mode != "auto":
         write_log({"source": "hook", "hook": mode, "error": f"unknown SKILLFORGE_MODE {lib_mode!r}",
-                   "available": sorted(index["modes"])})
+                   "available": sorted(index["modes"]) + ["auto"]})
         return
     state = load(path) if path else {"delivered": [], "active_rules": [], "context": "intact"}
     emitted = set(state["delivered"])
     budget = hook_budget()
     stack, versions, stack_source = project_stack(payload)
+    routing = None
+    if lib_mode == "auto":
+        if mode == "catalog" or is_follow_up(prompt):
+            # A follow-up has no words to route on: it continues the earlier task's mode.
+            lib_mode = state.get("mode") if state.get("mode") in index["modes"] else "coding"
+        else:
+            lib_mode, routing = choose_mode(index, LIB, [prompt], stack)
 
     if mode == "catalog":
         # Two-level when the full catalog would not fit: module lines, plus the full
@@ -166,13 +181,14 @@ def handle(payload):
         action = "follow-up: nothing new" if state["context"] == "intact" else "follow-up: nothing to restore"
     else:
         active, action = [], "new task matched nothing; earlier rules dropped"
-    write_log({"source": "hook", "hook": mode, "stack_source": stack_source, "versions": versions,
+    write_log({"source": "hook", "hook": mode, "elapsed_ms": elapsed_ms(), "stack_source": stack_source,
+               "versions": versions, "routing": routing,
                "session": {"action": action, "context_before": state["context"],
                            "previously_delivered": state["active_rules"], "active_rules": active}, **log})
     if brief:
         respond(event, brief)
     context = "intact" if brief or state["context"] == "intact" else state["context"]
-    save(path, {"delivered": sorted(emitted | keys), "active_rules": active, "context": context})
+    save(path, {"delivered": sorted(emitted | keys), "active_rules": active, "context": context, "mode": lib_mode})
 
 
 def main():

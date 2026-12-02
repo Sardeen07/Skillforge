@@ -61,6 +61,14 @@ SYNONYM_WEIGHT = float(os.environ.get('SKILLFORGE_SYNONYM_WEIGHT', '0'))
 # (synonyms and word forms do not count). One shared generic word ("write", "count",
 # "green") was the main source of rules delivered for unrelated prompts.
 MIN_MATCHED = int(os.environ.get('SKILLFORGE_MIN_MATCHED', '2'))
+# Whole-prompt support: in a prompt of several sentences, a rule picked for one sentence must
+# also score at least this share of the best pick's score against the whole prompt. A side
+# remark ("return a string with two decimals") then cannot bring in a rule that the task as a
+# whole does not support. Rules picked to cover a named technology or clause are exempt.
+# A sentence's own best rule is exempt when it scores at least STANDALONE x the evidence bar:
+# "Separately, deleting a customer scans the whole orders table" is a second problem.
+STANDALONE = float(os.environ.get('SKILLFORGE_STANDALONE', '2.0'))
+SUPPORT = float(os.environ.get('SKILLFORGE_SUPPORT', '0.7'))  # swept 0.3-0.9 on the dev sets; 0.9 lost recall
 BRIEF_RELATIVE = float(os.environ.get('SKILLFORGE_BRIEF_RELATIVE', '0.55'))  # see interleave(); +4.6 pts precision, -1 pt recall
 MAX_RULES = int(os.environ.get('SKILLFORGE_MAX_RULES', '0'))
 COVERAGE_FLOOR = 0.6   # a named technology's coverage pick may score this share of MIN_SCORE
@@ -420,22 +428,39 @@ class Index:
     describe the rule. Code blocks stay in: identifiers such as customer_id link a rule to
     the reported symptom."""
 
-    def __init__(self, rules, synonyms=None, docs=None):
+    def __init__(self, rules, synonyms=None, docs=None, stats=None):
+        """stats: the output of statistics() for these docs (from the on-disk cache)."""
         self.rules = rules
         self.synonyms = synonyms or {}
-        self.docs = docs or [Counter(terms(f"{r['title']} {r['tags']} {r.get('keywords', '')} " * 2 + r['body']))
-                             for r in rules]
-        self.lengths = [sum(d.values()) for d in self.docs]
+        self.docs = docs or self.term_counts(rules)
+        stats = stats or self.statistics(rules, self.docs)
+        self.lengths, df, fields = stats['lengths'], stats['df'], stats['fields']
+        self.df = df  # rules containing each term (also used by auto mode's router)
         self.avg = sum(self.lengths) / len(self.lengths) if rules else 1
-        df = Counter(t for d in self.docs for t in d)
         n = len(rules)
         self.idf = {t: math.log(1 + (n - c + 0.5) / (c + 0.5)) for t, c in df.items()}
-        self.fields = {r['id']: set(terms(f"{r['title']} {r['tags']} {r.get('keywords', '')}")) for r in rules}
+        self.fields = {r['id']: set(f) for r, f in zip(rules, fields)}
         self.position = {id(r): i for i, r in enumerate(rules)}
-        self.postings = {}
-        for i, d in enumerate(self.docs):
-            for t in d:
-                self.postings.setdefault(t, []).append(i)
+        self._postings = {}
+
+    @staticmethod
+    def statistics(rules, docs):
+        """Per-library numbers that do not depend on the prompt (cacheable as JSON)."""
+        return {'lengths': [sum(d.values()) for d in docs],
+                'df': dict(Counter(t for d in docs for t in d)),
+                'fields': [sorted(set(terms(f"{r['title']} {r['tags']} {r.get('keywords', '')}"))) for r in rules]}
+
+    def postings(self, term):
+        """Rules containing a term; built on first use, since a prompt uses only a few terms."""
+        hit = self._postings.get(term)
+        if hit is None:
+            hit = self._postings[term] = [i for i, d in enumerate(self.docs) if term in d]
+        return hit
+
+    @staticmethod
+    def term_counts(rules):
+        """The indexed terms of each rule (the expensive part of building an index)."""
+        return [Counter(terms(f"{r['title']} {r['tags']} {r.get('keywords', '')} " * 2 + r['body'])) for r in rules]
 
     def expand(self, wanted):
         """{term: weight}. A comparative form on either side of the match gets one more
@@ -470,7 +495,7 @@ class Index:
             idf = self.idf.get(t)
             if idf is None:
                 continue
-            for i in self.postings[t]:
+            for i in self.postings(t):
                 tf = self.docs[i][t]
                 totals[i] = totals.get(i, 0.0) + weight * idf * tf * (K1 + 1) / (
                     tf + K1 * (1 - B + B * self.lengths[i] / self.avg))
@@ -492,17 +517,48 @@ def rule_techs(rule, taxonomy):
     return {taxonomy.canon(t) for t in rule.get('technologies', [])}
 
 
-def prior(own, named, stack, hinted=frozenset()):
+def prior(own, named, stack, hinted=frozenset(), implied=None):
     """Multiplier from technologies the prompt names, hints at, and the project stack.
-    Rules with no technology (debugging, testing, security) are never demoted."""
+    Rules with no technology (debugging, testing, security) are never demoted. `implied`
+    (the rule's technologies with what they imply) lets a Flask rule count as on a Python
+    stack."""
     if not own:
         return 1.0
     if named:
         return NAMED_BOOST if own & named else OTHER_TECH
     factor = HINT_BOOST if own & hinted else 1.0
     if stack:
-        return factor * (ON_STACK if own & stack else OFF_STACK)
+        return factor * (ON_STACK if (own | (implied or set())) & stack else OFF_STACK)
     return factor
+
+
+# Source files a prompt names ("dedupe.py", "src/App.tsx") say which language the task is
+# in even when the prompt never names it. Like a detected stack, this only reorders and
+# demotes (FILE_SIGNAL=0 turns it off); it never selects a rule on its own.
+EXTENSIONS = {'py': 'python', 'pyi': 'python', 'js': 'javascript', 'mjs': 'javascript', 'cjs': 'javascript',
+              'jsx': 'react', 'ts': 'typescript', 'tsx': 'typescript', 'go': 'go', 'rs': 'rust', 'java': 'java',
+              'kt': 'kotlin', 'kts': 'kotlin', 'rb': 'ruby', 'php': 'php', 'swift': 'swift', 'cs': 'csharp',
+              'cpp': 'cpp', 'cc': 'cpp', 'cxx': 'cpp', 'hpp': 'cpp', 'c': 'c', 'sql': 'sql', 'vue': 'vue',
+              'svelte': 'svelte', 'dart': 'flutter', 'tf': 'terraform'}
+FILE_REF = re.compile(r'(?<![\w@])[\w][\w/-]*\.(' + '|'.join(sorted(EXTENSIONS, key=len, reverse=True)) + r')\b(?![\w.])')
+FILE_SIGNAL = os.environ.get('SKILLFORGE_FILE_SIGNAL', '1') not in ('0', 'off', 'false')
+
+
+def file_technologies(text):
+    """Technologies implied by source file names the text mentions ('report.py' -> python).
+    Framework names written as X.js (Next.js, Node.js) are not files."""
+    if not FILE_SIGNAL:
+        return set()
+    found = set()
+    for m in FILE_REF.finditer(text):
+        name = m.group(0).lower()
+        if m.group(1) == 'js' and '/' not in name and re.fullmatch(r'[a-z]+\.js', name) and name[:-3] in _JS_NAMES:
+            continue
+        found.add(EXTENSIONS[m.group(1)])
+    return found
+
+
+_JS_NAMES = frozenset('node next nuxt vue react express nest three chart d3 ember backbone angular svelte solid'.split())
 
 
 def split_prompt(text):
@@ -523,12 +579,17 @@ def clauses(part):
 class Context:
     """Everything rank() needs that does not depend on the prompt: built once per library."""
 
-    def __init__(self, index_data, rules, root=None, taxonomy=None, synonyms=None, docs=None, idx=None):
+    def __init__(self, index_data, rules, root=None, taxonomy=None, synonyms=None, docs=None, idx=None, stats=None):
         self.taxonomy = taxonomy or Taxonomy.load(root)
-        self.idx = idx or Index(rules, load_synonyms(root) if synonyms is None else synonyms, docs)
+        self.idx = idx or Index(rules, load_synonyms(root) if synonyms is None else synonyms, docs, stats)
         self.techs = {r['id']: self.taxonomy.closure(rule_techs(r, self.taxonomy)) - {''} for r in rules}
         self.own = {r['id']: rule_techs(r, self.taxonomy) for r in rules}
         self.module_techs = technologies(index_data, self.taxonomy)
+        # Rule quality (forge/rule_quality.py): text addressed to the agent is never ranked;
+        # README boilerplate and link lists are demoted. A missing file changes nothing.
+        q = _library_json(root or DEFAULT_LIBRARY, 'quality.json', {})
+        self.excluded = {k: v for k, v in (q.get('exclude') or {}).items()} if isinstance(q, dict) else {}
+        self.demote = {k: float(v) for k, v in (q.get('demote') or {}).items()} if isinstance(q, dict) else {}
 
 
 def rank(index_data, idx, parts, stack=(), context=None):
@@ -545,6 +606,8 @@ def rank(index_data, idx, parts, stack=(), context=None):
     named_direct, hinted = tax.named(whole)
     named = tax.closure(named_direct)
     stack_terms = tax.closure({tax.canon(s) for s in stack}) if stack else set()
+    # File names in the prompt act like a stack for ordering (never for the field-hit guard).
+    prior_terms = stack_terms | tax.closure(file_technologies(whole))
     ranked = []
     for part in parts:
         def score(text, floor=None, tech_credit=False):
@@ -553,7 +616,7 @@ def rank(index_data, idx, parts, stack=(), context=None):
             out = []
             wanted_here = idx.expand(set(terms(text)))
             for s, r in idx.scores(text):
-                if s < floor:
+                if s < floor or r['id'] in context.excluded:
                     continue
                 if MIN_MATCHED > 1:
                     # For a named technology's coverage pick, the rule's own technology named in
@@ -562,7 +625,8 @@ def rank(index_data, idx, parts, stack=(), context=None):
                         tech_credit and context.own[r['id']] & named_direct)
                     if hits_here < MIN_MATCHED:
                         continue
-                a = s * prior(context.own[r['id']], named, stack_terms, hinted)
+                a = s * prior(context.own[r['id']], named, prior_terms, hinted, context.techs[r['id']])
+                a *= context.demote.get(r['id'], 1.0)
                 if a >= floor:
                     out.append((a, s, r))
             if not named and not stack_terms and MIN_FIELD_HITS:
@@ -610,7 +674,26 @@ def rank(index_data, idx, parts, stack=(), context=None):
         hits = Hits((round(a, 2), r) for a, _, r in chosen[:cap])
         hits.coverage = protected
         ranked.append((part, hits))
+    if SUPPORT > 0 and len(parts) > 1:
+        ranked = _whole_prompt_support(ranked, whole, idx, context, named, prior_terms, hinted, base)
     return ranked
+
+
+def _whole_prompt_support(ranked, whole, idx, context, named, prior_terms, hinted, base):
+    """Drop picks the prompt as a whole barely supports (see SUPPORT)."""
+    support = {r['id']: s * prior(context.own[r['id']], named, prior_terms, hinted, context.techs[r['id']])
+               * context.demote.get(r['id'], 1.0) for s, r in idx.scores(whole)}
+    picked = [r['id'] for _, hits in ranked for _, r in hits]
+    best = max((support.get(i, 0.0) for i in picked), default=0.0)
+    out = []
+    for part, hits in ranked:
+        cover = set(getattr(hits, "coverage", frozenset()))
+        if hits and hits[0][0] is not None and hits[0][0] >= STANDALONE * base:
+            cover.add(id(hits[0][1]))
+        kept = Hits(h for h in hits if id(h[1]) in cover or support.get(h[1]['id'], 0.0) >= SUPPORT * best)
+        kept.coverage = cover
+        out.append((part, kept))
+    return out
 
 
 class Hits(list):

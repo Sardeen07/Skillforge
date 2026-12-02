@@ -165,7 +165,9 @@ def main():
     ap.add_argument("--delivery", choices=("modules", "rules"), default=os.environ.get("SKILLFORGE_DELIVERY", "rules"),
                     help="rules inlines matching complete rules; modules delivers full modules (ablation)")
     ap.add_argument("--explain", help="write selection and exact estimated output size as JSON")
-    ap.add_argument("--mode", default="coding")
+    ap.add_argument("--mode", default=os.environ.get("SKILLFORGE_MODE", "coding") or "coding",
+                    help="coding (default), workflow, founder, design, community, or auto (coding first, then "
+                         "workflow, founder or design when coding has nothing)")
     ap.add_argument("--subtask", action="append", default=[], help="repeat once per sub-task")
     ap.add_argument("--stack", default=os.environ.get("SKILLFORGE_STACK", ""), help="comma-separated, e.g. react,postgres")
     ap.add_argument("--budget", type=int, help="override the mode's token budget")
@@ -183,8 +185,26 @@ def main():
         print(status())
         return
 
-    from delivery import build_brief, catalog_text, get_rules
+    from delivery import build_brief, catalog_text, choose_mode, get_rules
     index = json.loads((LIB / "index.json").read_text(encoding="utf-8"))
+    if args.mode != "auto" and args.mode not in index["modes"]:
+        sys.exit(f"unknown mode {args.mode!r}; available: {', '.join(index['modes'])}, auto")
+    if args.mode == "auto" and (args.catalog is not None or args.rule):
+        if args.rule:
+            # Rule IDs name their module, so look in every mode.
+            found, missing = [], list(args.rule)
+            for name in index["modes"]:
+                text, missing = get_rules(index, LIB, name, missing)
+                if text:
+                    found.append(text)
+                if not missing:
+                    break
+            print("\n".join(found), end="")
+            if missing:
+                sys.exit(f"unknown rule ID(s): {', '.join(missing)}. Run with --catalog for the list.")
+            write_log({"source": "rule", "rules": args.rule})
+            return
+        args.mode = "coding"
     if args.catalog is not None:
         print(catalog_text(index, LIB, args.mode, fetch_command(),
                            module=args.catalog or None), end="")
@@ -203,10 +223,13 @@ def main():
         emitted = set(json.loads(session.read_text(encoding="utf-8")))
     stack = [s.strip() for s in args.stack.split(",") if s.strip()]
     subtasks = args.subtask or ([args.task] if args.task else [])
+    routing = None
+    if args.mode == "auto":
+        args.mode, routing = choose_mode(index, LIB, subtasks, stack, split=not args.subtask)
     brief, keys, log = build_brief(index, LIB, args.mode, subtasks, stack, args.budget, emitted,
                                    args.delivery, split=not args.subtask)
     print(brief, end="")
-    write_log({"source": "cli", **log})
+    write_log({"source": "cli", "routing": routing, **log})
     if args.explain:
         Path(args.explain).write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
     if session:
